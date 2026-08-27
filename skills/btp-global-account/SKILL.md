@@ -18,7 +18,7 @@ Covers global-account-level commands that are not in the subaccount, directory, 
 | `btp-get-global-account-hierarchy` | `btp get accounts/global-account --show-hierarchy` | Show full account hierarchy |
 | `btp-list-available-region` | `btp list accounts/available-region` | List regions available to the global account |
 | `btp-list-subscription` | `btp list accounts/subscription` | List subscriptions in a subaccount |
-| `btp-get-subscription` | `btp get accounts/subscription --of-app <appName>` | Get subscription details |
+| `btp-get-subscription` | `btp get accounts/subscription --of-app <appName> --plan <plan>` | Get subscription details |
 | `btp-subscribe` | `btp subscribe accounts/subaccount --to-app <appName>` | Subscribe to an application |
 | `btp-unsubscribe` | `btp unsubscribe accounts/subaccount --from-app <appName>` | Unsubscribe from an application |
 | `btp-list-resource-provider` | `btp list accounts/resource-provider` | List resource providers |
@@ -51,6 +51,7 @@ btp unsubscribe accounts/subaccount --subaccount <id> --from-app <appName> --con
 - Subscription commands require targeting or specifying a `--subaccount`.
 - `btp list accounts/subscription` shows entitled apps AND their subscription status — useful before subscribing.
 - `btp subscribe` may need `--plan` if the app offers multiple plans.
+- `btp get accounts/subscription` requires `--plan` in practice — pass the plan name from `btp list accounts/subscription`.
 - Unsubscribe prompts unless `--confirm` — **confirm with the user first**.
 - Resource providers are niche (e.g., Azure resource providers for HANA Cloud) — only use when specifically asked.
 

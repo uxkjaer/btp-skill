@@ -58,7 +58,7 @@ btp get accounts/subscription --subaccount <id> --of-app <appName> [--plan <plan
 |---|---|---|---|
 | `subaccount` | `--subaccount` | no | The ID of the subaccount. Uses the currently targeted subaccount if omitted. |
 | `ofApp` | `--of-app` | yes | The unique registration name of the application (appName). |
-| `plan` | `--plan` | no | The plan name, if the application has multiple plans. |
+| `plan` | `--plan` | yes* | The plan name. Required in practice — the CLI fails with "plan null" if omitted even for same-GA apps. |
 | `showParameters` | `--show-parameters` | no | Whether to display the subscription parameters. Accepts `true` or `false`. |
 
 Example:
