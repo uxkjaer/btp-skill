@@ -121,19 +121,29 @@ No additional parameters. Operates at global account level.
 
 ---
 
-## btp-register-resource-provider
-Registers an external resource provider with the global account (e.g. an Azure subscription for HANA Cloud).
+## btp-create-resource-provider
+Creates a resource provider instance in the global account (e.g. an AWS or Azure subscription for HANA Cloud).
 ```bash
-btp register accounts/resource-provider --provider <providerType> --technical-name <name> \
-  [--display-name <displayName>] [--description <desc>] [--parameters <json>]
+btp create accounts/resource-provider --provider <providerType> --technical-name <name> \
+  --display-name <displayName> [--description <desc>] --configuration-info <json>
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `provider` | `--provider` | yes | The provider type (e.g. `AZURE`). |
-| `technicalName` | `--technical-name` | yes | A unique technical identifier for the resource provider. |
-| `displayName` | `--display-name` | no | A human-readable display name for the resource provider. |
-| `description` | `--description` | no | A description of the resource provider. |
-| `parameters` | `--parameters` | no | JSON string with provider-specific configuration parameters. |
+| `provider` | `--provider` | yes | The provider type. Enter `AWS` or `AZURE`. |
+| `technicalName` | `--technical-name` | yes | A unique technical identifier (letters, digits, underscore only). Cannot be changed after creation. |
+| `displayName` | `--display-name` | yes | A human-readable display name for the resource provider instance. |
+| `description` | `--description` | no | A description of the resource provider instance. |
+| `configurationInfo` | `--configuration-info` | yes | JSON object with provider-specific configuration properties (credentials, region, etc.). |
+
+Example:
+```bash
+btp create accounts/resource-provider \
+  --provider AWS \
+  --technical-name my_resource_provider \
+  --display-name "My AWS Resource Provider" \
+  --description "My description" \
+  --configuration-info '{"access_key_id":"AWSACCESSKEY","secret_access_key":"AWSSECRETKEY","vpc_id":"vpc-test","region":"us-east-1"}'
+```
 
 ---
 
@@ -150,30 +160,30 @@ btp get accounts/resource-provider --provider <providerType> --technical-name <n
 ---
 
 ## btp-update-resource-provider
-Updates an existing resource provider registered to the global account.
+Updates an existing resource provider instance in the global account.
 ```bash
 btp update accounts/resource-provider --provider <providerType> --technical-name <name> \
-  [--display-name <displayName>] [--description <desc>] [--parameters <json>]
+  --display-name <displayName> [--description <desc>] [--configuration-info <json>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `provider` | `--provider` | yes | The provider type (e.g. `AZURE`). |
-| `technicalName` | `--technical-name` | yes | The technical name of the resource provider to update. |
-| `displayName` | `--display-name` | no | Updated display name. |
+| `provider` | `--provider` | yes | The provider type (e.g. `AWS` or `AZURE`). |
+| `technicalName` | `--technical-name` | yes | The technical name of the resource provider instance to update. |
+| `displayName` | `--display-name` | yes | Updated display name. Mandatory — to keep the current name, re-enter it. |
 | `description` | `--description` | no | Updated description. |
-| `parameters` | `--parameters` | no | JSON string with updated provider-specific configuration parameters. |
+| `configurationInfo` | `--configuration-info` | no | JSON object with updated provider-specific configuration properties. |
 
 ---
 
-## btp-unregister-resource-provider
-Unregisters a resource provider from the global account.
+## btp-delete-resource-provider
+Deletes a resource provider instance from the global account.
 ```bash
-btp unregister accounts/resource-provider --provider <providerType> --technical-name <name> [--confirm]
+btp delete accounts/resource-provider --provider <providerType> --technical-name <name> [--confirm]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `provider` | `--provider` | yes | The provider type (e.g. `AZURE`). |
-| `technicalName` | `--technical-name` | yes | The technical name of the resource provider to unregister. |
+| `provider` | `--provider` | yes | The provider type (e.g. `AWS` or `AZURE`). |
+| `technicalName` | `--technical-name` | yes | The technical name of the resource provider instance to delete. |
 | `confirm` | `--confirm` | no | Skips the confirmation prompt. **Confirm with the user before using.** |
 
 ---

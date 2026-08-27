@@ -22,10 +22,10 @@ Covers global-account-level commands that are not in the subaccount, directory, 
 | `btp-subscribe` | `btp subscribe accounts/subaccount --to-app <appName>` | Subscribe to an application |
 | `btp-unsubscribe` | `btp unsubscribe accounts/subaccount --from-app <appName>` | Unsubscribe from an application |
 | `btp-list-resource-provider` | `btp list accounts/resource-provider` | List resource providers |
-| `btp-register-resource-provider` | `btp register accounts/resource-provider` | Register a resource provider |
+| `btp-create-resource-provider` | `btp create accounts/resource-provider --provider <type> --technical-name <name> --display-name <name> --configuration-info <json>` | Create a resource provider instance |
 | `btp-get-resource-provider` | `btp get accounts/resource-provider --provider <type> --technical-name <name>` | Get resource provider details |
-| `btp-update-resource-provider` | `btp update accounts/resource-provider` | Update a resource provider |
-| `btp-unregister-resource-provider` | `btp unregister accounts/resource-provider` | Unregister a resource provider |
+| `btp-update-resource-provider` | `btp update accounts/resource-provider --provider <type> --technical-name <name> --display-name <name>` | Update a resource provider |
+| `btp-delete-resource-provider` | `btp delete accounts/resource-provider --provider <type> --technical-name <name> [--confirm]` | Delete a resource provider |
 
 ## Common workflows
 **View account hierarchy and available regions:**
