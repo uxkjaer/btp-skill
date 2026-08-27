@@ -3,12 +3,12 @@
 ## btp-create-security-role-collection
 Creates a new role collection.
 ```bash
-btp create security/role-collection --name <name> --description <text>
+btp create security/role-collection <name> [--description <text>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `name` | `--name` | yes | The name of the new role collection. |
-| `description` | `--description` | yes | A description for the role collection. |
+| `name` | (positional) | yes | The name of the new role collection. |
+| `description` | `--description` | no | A description for the role collection. |
 
 ## btp-list-security-role-collection
 Lists all role collections in a subaccount.
@@ -19,30 +19,32 @@ btp list security/role-collection
 ## btp-get-security-role-collection
 Gets the details of a specific role collection.
 ```bash
-btp get security/role-collection --name <name>
+btp get security/role-collection <name> [--show-user-assignments] [--show-attribute-mappings]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `name` | `--name` | yes | The name of the role collection. |
+| `name` | (positional) | yes | The name of the role collection. |
+| `showUserAssignments` | `--show-user-assignments` | no | Shows users directly assigned to this collection (max 500). |
+| `showAttributeMappings` | `--show-attribute-mappings` | no | Shows IdP attribute/group mappings granting this collection. |
 
 ## btp-update-security-role-collection
 Updates a role collection's description.
 ```bash
-btp update security/role-collection --name <name> --description <text>
+btp update security/role-collection <name> --description <text>
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `name` | `--name` | yes | The name of the role collection to update. |
+| `name` | (positional) | yes | The name of the role collection to update. |
 | `description` | `--description` | yes | The new description for the role collection. |
 
 ## btp-delete-security-role-collection
 Deletes a role collection.
 ```bash
-btp delete security/role-collection --name <name> [--confirm]
+btp delete security/role-collection <name> [--confirm]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `name` | `--name` | yes | The name of the role collection to delete. |
+| `name` | (positional) | yes | The name of the role collection to delete. |
 | `confirm` | `--confirm` | no | Confirms the deletion without a prompt. |
 
 ## btp-assign-security-role-collection
@@ -102,16 +104,17 @@ btp unassign security/role --role-collection-name <name> \
 ```
 
 ## btp-create-security-trust
-Creates a trust configuration with an identity provider.
+Establishes trust to an SAP Cloud Identity Services tenant.
 ```bash
-btp create security/trust --idp <name> --metadata-file <path.xml> [--name <display>] [--description <text>]
+btp create security/trust --idp <tenant> [--domain <domain>] [--name <display>] [--origin <key>] [--description <text>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `idp` | `--idp` | yes | The name of the identity provider. |
-| `metadataFile` | `--metadata-file` | yes | The path to the SAML metadata XML file of the identity provider. |
-| `name` | `--name` | no | A display name for the trust configuration. |
-| `description` | `--description` | no | A description for the trust configuration. |
+| `idp` | `--idp` | yes | The subdomain of the SAP Cloud Identity Services tenant. |
+| `domain` | `--domain` | no | Custom domain for the IdP (if not using the default IAS domain). |
+| `name` | `--name` | no | Display name for the trust configuration. |
+| `origin` | `--origin` | no | Custom origin key (if not auto-generated). |
+| `description` | `--description` | no | A description. |
 
 ## btp-list-security-trust
 Lists all trust configurations in a subaccount.
@@ -122,20 +125,20 @@ btp list security/trust
 ## btp-get-security-trust
 Gets the details of a trust configuration.
 ```bash
-btp get security/trust --idp <name>
+btp get security/trust <origin>
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `idp` | `--idp` | yes | The name of the identity provider. |
+| `origin` | (positional) | yes | The origin key of the trust configuration (from `btp list security/trust`). |
 
 ## btp-delete-security-trust
 Deletes a trust configuration.
 ```bash
-btp delete security/trust --idp <name> [--confirm]
+btp delete security/trust <origin> [--confirm]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `idp` | `--idp` | yes | The name of the identity provider to delete. |
+| `origin` | (positional) | yes | The origin key of the trust configuration to delete. |
 | `confirm` | `--confirm` | no | Confirms the deletion without a prompt. |
 
 ## btp-update-security-trust

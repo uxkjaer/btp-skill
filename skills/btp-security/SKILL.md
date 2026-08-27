@@ -14,20 +14,20 @@ Covers subaccount-level authorization management: **role collections** (bundles 
 ## Operations
 | Operation | Command | Purpose |
 |---|---|---|
-| `btp-create-security-role-collection` | `btp create security/role-collection --name <n> --description <d>` | Create a role collection |
+| `btp-create-security-role-collection` | `btp create security/role-collection <name> [--description <d>]` | Create a role collection |
 | `btp-list-security-role-collection` | `btp list security/role-collection` | List role collections |
-| `btp-get-security-role-collection` | `btp get security/role-collection --name <n>` | Get a role collection |
-| `btp-update-security-role-collection` | `btp update security/role-collection --name <n> --description <d>` | Update a collection's description |
-| `btp-delete-security-role-collection` | `btp delete security/role-collection --name <n>` | Delete a role collection |
+| `btp-get-security-role-collection` | `btp get security/role-collection <name>` | Get a role collection |
+| `btp-update-security-role-collection` | `btp update security/role-collection <name> --description <d>` | Update a collection's description |
+| `btp-delete-security-role-collection` | `btp delete security/role-collection <name>` | Delete a role collection |
 | `btp-assign-security-role-collection` | `btp assign security/role-collection --role-collection-name <n> --user <email>` | Assign collection to user/group |
 | `btp-unassign-security-role-collection` | `btp unassign security/role-collection --role-collection-name <n> --user <email>` | Unassign collection |
 | `btp-assign-security-role` | `btp assign security/role --role-collection-name <n> --role-name <r> --role-template-name <t> --app-name <a>` | Add a role to a collection |
 | `btp-list-security-role` | `btp list security/role` | List roles |
 | `btp-unassign-security-role` | `btp unassign security/role --role-collection-name <n> --role-name <r> --role-template-name <t> --app-name <a>` | Remove a role from a collection |
-| `btp-create-security-trust` | `btp create security/trust --idp <n> --metadata-file <path>` | Create IdP trust |
+| `btp-create-security-trust` | `btp create security/trust --idp <tenant>` | Create IdP trust (IAS tenant subdomain) |
 | `btp-list-security-trust` | `btp list security/trust` | List trust configurations |
-| `btp-get-security-trust` | `btp get security/trust --idp <n>` | Get a trust configuration |
-| `btp-delete-security-trust` | `btp delete security/trust --idp <n>` | Delete a trust configuration |
+| `btp-get-security-trust` | `btp get security/trust <origin>` | Get a trust configuration |
+| `btp-delete-security-trust` | `btp delete security/trust <origin>` | Delete a trust configuration |
 | `btp-update-security-trust` | `btp update security/trust <origin>` | Update a trust configuration |
 | `btp-list-security-user` | `btp list security/user` | List users |
 | `btp-get-security-user` | `btp get security/user <email>` | Get user details |
