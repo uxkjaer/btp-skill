@@ -34,8 +34,8 @@ cf restart my-app
 For logs/events/env vars and routes, see [[cf-diagnostics]].
 
 ## Notes & gotchas
-- `cf restage --strategy rolling` performs a zero-downtime restage.
-- `cf scale -i <n> -k <disk> -m <mem>`; changing disk/memory triggers a restart — add `-f` to skip the prompt.
+- `cf restart --strategy rolling` and `cf restage --strategy rolling` perform zero-downtime operations; `--strategy canary` is also supported.
+- `cf scale -i <n> -k <disk> -m <mem>`; changing disk/memory triggers a restart — add `-f` to skip the prompt. Use `--process` to target a non-`web` process; `-l` sets the log rate limit.
 - `cf delete -r` also deletes mapped routes; `-f` skips confirmation — **confirm with the user before deleting**.
 
 See `references/REFERENCE.md` for complete parameters and examples.

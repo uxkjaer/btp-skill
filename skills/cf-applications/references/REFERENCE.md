@@ -40,21 +40,26 @@ cf stop <appName>
 ## cf-restart
 Restarts an application.
 ```bash
-cf restart <appName>
+cf restart <appName> [--strategy <rolling|canary>] [--max-in-flight <n>] [--no-wait]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `appName` | *(positional)* | yes | The name of the application. |
+| `strategy` | `--strategy` | no | Deployment strategy: `rolling`, `canary`, or `null`. |
+| `maxInFlight` | `--max-in-flight` | no | Max instances restarted at once (requires `--strategy`). |
+| `noWait` | `--no-wait` | no | Exit when the first instance is healthy. |
 
 ## cf-restage
 Restages an application (re-runs the staging process).
 ```bash
-cf restage <appName> [--strategy rolling]
+cf restage <appName> [--strategy <rolling|canary>] [--max-in-flight <n>] [--no-wait]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `appName` | *(positional)* | yes | The name of the application. |
-| `strategy` | `--strategy` | no | Deployment strategy (`rolling` or `null`). |
+| `strategy` | `--strategy` | no | Deployment strategy: `rolling`, `canary`, or `null`. |
+| `maxInFlight` | `--max-in-flight` | no | Max instances restaged at once (requires `--strategy`). |
+| `noWait` | `--no-wait` | no | Exit when the first instance is healthy. |
 
 ## cf-delete
 Deletes an application.
@@ -80,12 +85,14 @@ cf rename <appName> <newAppName>
 ## cf-scale
 Scales an application.
 ```bash
-cf scale <appName> [-i <instances>] [-k <disk>] [-m <memory>] [-f]
+cf scale <appName> [--process <process>] [-i <instances>] [-k <disk>] [-m <memory>] [-l <log-rate>] [-f]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `appName` | *(positional)* | yes | The name of the application. |
+| `process` | `--process` | no | App process to scale (default: `web`). |
 | `instances` | `-i` | no | Number of instances. |
 | `disk` | `-k` | no | Disk limit (e.g. `1G`, `512M`). |
 | `memory` | `-m` | no | Memory limit (e.g. `1G`, `512M`). |
+| `logRateLimit` | `-l` | no | Log rate limit per second (e.g. `128B`, `4K`, `1M`; `-l=-1` for unlimited). |
 | `force` | `-f` | no | Force restart of app without prompt. |

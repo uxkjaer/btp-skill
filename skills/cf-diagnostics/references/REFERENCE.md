@@ -90,11 +90,11 @@ cf unset-env <appName> <envVarName>
 ## cf-routes
 Lists all routes in the targeted space.
 ```bash
-cf routes [--orglevel] [--labels <selector>]
+cf routes [--org-level] [--labels <selector>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `orglevel` | `--orglevel` | no | List all routes in the organization. |
+| `orgLevel` | `--org-level` | no | List all routes in the organization. |
 | `labels` | `--labels` | no | Selector to filter routes by labels. |
 
 ## cf-map-route
@@ -198,7 +198,7 @@ cf create-private-domain <org> <domain>
 ## cf-config
 Sets CLI configuration values.
 ```bash
-cf config [--trace <true|false|path>] [--color <true|false>] [--locale <locale>]
+cf config [--async-timeout <minutes>] [--trace <true|false|path>] [--color <true|false>] [--locale <LOCALE|CLEAR>]
 ```
 
 ## cf-oauth-token
