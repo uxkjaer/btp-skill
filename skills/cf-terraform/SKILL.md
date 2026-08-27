@@ -68,8 +68,11 @@ Singular + plural pairs for most objects: `cloudfoundry_org`/`_orgs`, `cloudfoun
 ## Common workflows
 Create an org+space, deploy an app from a zip, provision a managed service, and bind it:
 ```terraform
-resource "cloudfoundry_org" "shop"  { name = "shop" }
-resource "cloudfoundry_space" "dev" { name = "dev", org = cloudfoundry_org.shop.id }
+resource "cloudfoundry_org" "shop" { name = "shop" }
+resource "cloudfoundry_space" "dev" {
+  name = "dev"
+  org  = cloudfoundry_org.shop.id
+}
 
 resource "cloudfoundry_service_instance" "db" {
   name                  = "shop-db"
