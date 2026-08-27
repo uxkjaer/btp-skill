@@ -41,61 +41,43 @@ btp list accounts/subaccount [--show-hierarchy]
 ## btp-get-accounts-subaccount
 Gets the details of a specific subaccount.
 ```bash
-btp get accounts/subaccount --subaccount <id>
+btp get accounts/subaccount <id>
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `subaccount` | `--subaccount` | yes | The ID of the subaccount to get details for. |
+| `id` | (positional) | yes | The ID of the subaccount to get details for. Can be omitted if targeted via `btp target`. |
 
 ## btp-update-accounts-subaccount
 Updates the properties of a subaccount.
 ```bash
-btp update accounts/subaccount --subaccount <id> [--display-name <name>] [--description <text>]
+btp update accounts/subaccount <id> [--display-name <name>] [--description <text>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `subaccount` | `--subaccount` | yes | The ID of the subaccount to update. |
+| `id` | (positional) | yes | The ID of the subaccount to update. Can be omitted if targeted via `btp target`. |
 | `displayName` | `--display-name` | no | The new display name for the subaccount. |
 | `description` | `--description` | no | The new description for the subaccount. |
 
 ## btp-delete-accounts-subaccount
 Deletes a subaccount.
 ```bash
-btp delete accounts/subaccount --subaccount <id> [--confirm]
+btp delete accounts/subaccount <id> [--confirm]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `subaccount` | `--subaccount` | yes | The ID of the subaccount to delete. |
+| `id` | (positional) | yes | The ID of the subaccount to delete. Can be omitted if targeted via `btp target`. |
 | `confirm` | `--confirm` | no | Confirms the deletion without a prompt. |
 
 ## btp-move-accounts-subaccount
 Moves a subaccount to a different directory.
 ```bash
-btp move accounts/subaccount --subaccount <id> --to-directory <dir-id>
+btp move accounts/subaccount <id> --to-directory <dir-id>
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `subaccount` | `--subaccount` | yes | The ID of the subaccount to move. |
+| `id` | (positional) | yes | The ID of the subaccount to move. Can be omitted if targeted via `btp target`. |
 | `toDirectory` | `--to-directory` | yes | The ID of the target directory. |
 
-## btp-assign-accounts-subaccount
-Assigns users as administrators or members to a subaccount.
-```bash
-btp assign accounts/subaccount --subaccount <id> --user <email> --role <subaccount-admin|subaccount-member>
-```
-| Param | Flag | Required | Description |
-|---|---|---|---|
-| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
-| `user` | `--user` | yes | The user name (e-mail address) to assign. |
-| `role` | `--role` | yes | `subaccount-admin` or `subaccount-member`. |
-
-## btp-unassign-accounts-subaccount
-Unassigns users from their roles in a subaccount.
-```bash
-btp unassign accounts/subaccount --subaccount <id> --user <email> --role <subaccount-admin|subaccount-member>
-```
-| Param | Flag | Required | Description |
-|---|---|---|---|
-| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
-| `user` | `--user` | yes | The user name (e-mail address) to unassign. |
-| `role` | `--role` | yes | `subaccount-admin` or `subaccount-member`. |
+## btp-assign-accounts-subaccount / btp-unassign-accounts-subaccount
+`btp assign accounts/subaccount` and `btp unassign accounts/subaccount` **do not exist** in the BTP CLI.
+Subaccount admin/member assignments are managed via `btp assign security/role-collection`. Use `btp assign security/role-collection --role-collection-name <n> --user <email>` within the subaccount context.

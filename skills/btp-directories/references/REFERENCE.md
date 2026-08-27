@@ -28,59 +28,42 @@ btp create accounts/directory --display-name "Finance" --description "Finance bu
 ```
 
 ## btp-list-accounts-directory
-Lists all directories in a global account.
+There is **no** `btp list accounts/directory` command. To list all directories in the global account, use the hierarchy view, which prints directories (and their nested subaccounts) as a tree:
 ```bash
-btp list accounts/directory
+btp get accounts/global-account --show-hierarchy
 ```
 
 ## btp-get-accounts-directory
 Gets the details of a specific directory.
 ```bash
-btp get accounts/directory --directory <id>
+btp get accounts/directory <id> [--show-hierarchy]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `directory` | `--directory` | yes | The ID of the directory to get details for. |
+| `id` | (positional) | yes | The ID of the directory to get details for. Can be omitted if targeted via `btp target`. |
+| `showHierarchy` | `--show-hierarchy` | no | Shows the full hierarchy of subdirectories and subaccounts below this directory. |
 
 ## btp-update-accounts-directory
 Updates the properties of a directory.
 ```bash
-btp update accounts/directory --directory <id> [--display-name <name>] [--description <text>]
+btp update accounts/directory <id> [--display-name <name>] [--description <text>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `directory` | `--directory` | yes | The ID of the directory to update. |
+| `id` | (positional) | yes | The ID of the directory to update. Can be omitted if targeted via `btp target`. |
 | `displayName` | `--display-name` | no | The new display name for the directory. |
 | `description` | `--description` | no | The new description for the directory. |
 
 ## btp-delete-accounts-directory
 Deletes a directory.
 ```bash
-btp delete accounts/directory --directory <id> [--confirm]
+btp delete accounts/directory <id> [--confirm]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `directory` | `--directory` | yes | The ID of the directory to delete. |
+| `id` | (positional) | yes | The ID of the directory to delete. Can be omitted if targeted via `btp target`. |
 | `confirm` | `--confirm` | no | Confirms the deletion without a prompt. |
 
-## btp-assign-accounts-directory
-Assigns users as administrators or members to a directory.
-```bash
-btp assign accounts/directory --directory <id> --user <email> --role <directory-admin|directory-member>
-```
-| Param | Flag | Required | Description |
-|---|---|---|---|
-| `directory` | `--directory` | yes | The ID of the directory. |
-| `user` | `--user` | yes | The user name (e-mail address) to assign. |
-| `role` | `--role` | yes | `directory-admin` or `directory-member`. |
-
-## btp-unassign-accounts-directory
-Unassigns users from their roles in a directory.
-```bash
-btp unassign accounts/directory --directory <id> --user <email> --role <directory-admin|directory-member>
-```
-| Param | Flag | Required | Description |
-|---|---|---|---|
-| `directory` | `--directory` | yes | The ID of the directory. |
-| `user` | `--user` | yes | The user name (e-mail address) to unassign. |
-| `role` | `--role` | yes | `directory-admin` or `directory-member`. |
+## btp-assign-accounts-directory / btp-unassign-accounts-directory
+`btp assign accounts/directory` and `btp unassign accounts/directory` **do not exist** in the BTP CLI.
+Directory admin/member assignments are managed via `btp assign security/role-collection` targeting the relevant users within the subaccount or global account scope. Use `btp assign security/role-collection --role-collection-name <n> --user <email>` within the appropriate subaccount context.

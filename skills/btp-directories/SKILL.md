@@ -1,6 +1,6 @@
 ---
 name: btp-directories
-description: Use when creating, listing, inspecting, updating, or deleting SAP BTP directories, or assigning directory administrators/members — directories group subaccounts within a global account.
+description: Use when creating, listing, inspecting, updating, or deleting SAP BTP directories — directories group subaccounts within a global account.
 ---
 
 # BTP Directories
@@ -15,12 +15,10 @@ Directories are containers that group subaccounts within a BTP global account, l
 | Operation | Command | Purpose |
 |---|---|---|
 | `btp-create-accounts-directory` | `btp create accounts/directory --display-name <name> [--features <list>] [--directory-admins <json>] [--labels <json>]` | Create a new directory |
-| `btp-list-accounts-directory` | `btp list accounts/directory` | List all directories in the global account |
-| `btp-get-accounts-directory` | `btp get accounts/directory --directory <id>` | Get details of one directory |
-| `btp-update-accounts-directory` | `btp update accounts/directory --directory <id>` | Update display name / description |
-| `btp-delete-accounts-directory` | `btp delete accounts/directory --directory <id>` | Delete a directory |
-| `btp-assign-accounts-directory` | `btp assign accounts/directory --directory <id> --user <email> --role <role>` | Assign an admin/member |
-| `btp-unassign-accounts-directory` | `btp unassign accounts/directory --directory <id> --user <email> --role <role>` | Remove an admin/member |
+| `btp-list-accounts-directory` | `btp get accounts/global-account --show-hierarchy` | List all directories (there is no `btp list accounts/directory`; directories appear in the hierarchy tree) |
+| `btp-get-accounts-directory` | `btp get accounts/directory <id>` | Get details of one directory |
+| `btp-update-accounts-directory` | `btp update accounts/directory <id>` | Update display name / description |
+| `btp-delete-accounts-directory` | `btp delete accounts/directory <id>` | Delete a directory |
 
 ## Common workflows
 **Create a directory then a subaccount inside it:**
@@ -32,11 +30,12 @@ btp create accounts/subaccount --display-name "sa-teama-dev" --region eu10 --sub
 See [[btp-subaccounts]] to add subaccounts and [[btp-entitlements]] to assign entitlements at the directory level.
 
 ## Notes & gotchas
-- Roles are limited to `directory-admin` or `directory-member`.
+- The ID of a directory is a positional argument, not a `--directory` flag: `btp get accounts/directory <id>`.
 - `--parent` lets you nest a directory under another directory.
 - Deletion prompts for confirmation unless `--confirm` is passed — **confirm with the user first**.
 - `--features` on create enables directory-level entitlement management (`DEFAULT` = no features, `ENTITLEMENTS` = manage entitlements, `AUTHORIZATIONS` = manage authorizations).
 - `--directory-admins` takes a JSON array of email addresses: `'["admin@example.com"]'`.
 - `--labels` takes a JSON array: `'[{"key":["value1","value2"]}]'`.
+- There are no `btp assign/unassign accounts/directory` commands. Directory admin assignments are done via `btp assign security/role-collection`.
 
 See `references/REFERENCE.md` for complete parameters and examples.
