@@ -1,0 +1,23 @@
+{
+  "name": "btp-skills",
+  "owner": {
+    "name": "Jakob Kjaer"
+  },
+  "plugins": [
+    {
+      "name": "btp-skills",
+      "source": "./",
+      "description": "Skills for operating SAP BTP: BTP CLI, Cloud Foundry CLI, Destination service, Cloud Connector, and Terraform (IaC) providers.",
+      "version": "0.1.0",
+      "category": "cloud",
+      "tags": [
+        "sap",
+        "btp",
+        "cloud-foundry",
+        "terraform",
+        "cloud-connector",
+        "destination-service"
+      ]
+    }
+  ]
+}

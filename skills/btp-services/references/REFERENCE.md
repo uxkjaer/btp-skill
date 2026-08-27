@@ -1,0 +1,262 @@
+# BTP Services — Reference
+
+## btp-create-services-instance
+Creates a new service instance.
+```bash
+btp create services/instance --name <name> --offering-name <offering> --plan-name <plan> \
+  [--subaccount <id>] [--data-center <dc>] [--parameters <path.json>]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `instanceName` | `--name` | yes | The name for the new service instance. |
+| `offeringName` | `--offering-name` | yes | The name of the service offering. |
+| `planName` | `--plan-name` | yes | The name of the service plan. |
+| `subAccount` | `--subaccount` | no | The subaccount for the new service instance. |
+| `dataCenter` | `--data-center` | no | Data center in which to create the service instance. |
+| `parameters` | `--parameters` | no | A path to a JSON file containing configuration parameters for the service instance. |
+
+Example:
+```bash
+btp create services/instance --name xsuaa-inst --offering-name xsuaa --plan-name application \
+  --parameters ./xs-security.json
+```
+
+## btp-list-services-instance
+Lists all service instances in a subaccount.
+```bash
+btp list services/instance [--fields <csv>] [--show-shared]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `fields` | `--fields` | no | Comma-separated list of fields to display. |
+| `showShared` | `--show-shared` | no | Shows instances that are shared from other subaccounts. |
+
+## btp-get-services-instance
+Gets the details of a specific service instance.
+```bash
+btp get services/instance --instance-name <name>
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `instanceName` | `--instance-name` | yes | The name of the service instance. |
+
+## btp-update-services-instance
+Updates a service instance.
+```bash
+btp update services/instance --instance-name <name> [--plan-name <plan>] [--parameters <path.json>]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `instanceName` | `--instance-name` | yes | The name of the service instance to update. |
+| `planName` | `--plan-name` | no | The name of the new service plan to update to. |
+| `parameters` | `--parameters` | no | A path to a JSON file with updated configuration parameters. |
+
+## btp-delete-services-instance
+Deletes a service instance.
+```bash
+btp delete services/instance --instance-name <name> [--confirm]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `instanceName` | `--instance-name` | yes | The name of the service instance to delete. |
+| `confirm` | `--confirm` | no | Confirms the deletion without a prompt. |
+
+## btp-create-services-binding
+Creates a service binding for a service instance.
+```bash
+btp create services/binding --instance-name <instance> --binding-name <binding> [--parameters <path.json>]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `instanceName` | `--instance-name` | yes | The name of the service instance to bind. |
+| `bindingName` | `--binding-name` | yes | The name for the new service binding. |
+| `parameters` | `--parameters` | no | A path to a JSON file containing configuration parameters for the binding. |
+
+## btp-list-services-binding
+Lists all service bindings in a subaccount.
+```bash
+btp list services/binding
+```
+
+## btp-get-services-binding
+Gets the details of a specific service binding (includes credentials).
+```bash
+btp get services/binding --binding-name <name>
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `bindingName` | `--binding-name` | yes | The name of the service binding. |
+
+## btp-delete-services-binding
+Deletes a service binding.
+```bash
+btp delete services/binding --binding-name <name> [--confirm]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `bindingName` | `--binding-name` | yes | The name of the service binding to delete. |
+| `confirm` | `--confirm` | no | Confirms the deletion without a prompt. |
+
+## btp-list-services-offering
+Lists all service offerings available to a subaccount.
+```bash
+btp list services/offering [--environment <env>]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `environment` | `--environment` | no | Filter offerings by environment. |
+
+## btp-get-services-offering
+Gets the details of a specific service offering.
+```bash
+btp get services/offering --offering-name <name>
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `offeringName` | `--offering-name` | yes | The name of the service offering. |
+
+## btp-list-services-plan
+Lists all service plans available to a subaccount.
+```bash
+btp list services/plan [--offering-name <offering>]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `offeringName` | `--offering-name` | no | Filter plans by a specific service offering name. |
+
+## btp-get-services-plan
+Gets the details of a specific service plan.
+```bash
+btp get services/plan --plan-name <plan> --offering-name <offering>
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `planName` | `--plan-name` | yes | The name of the service plan. |
+| `offeringName` | `--offering-name` | yes | The name of the service offering the plan belongs to. |
+
+## btp-share-services-instance
+Shares a service instance across subaccounts.
+```bash
+btp share services/instance [ID] [--id ID] --subaccount [ID] [--name NAME]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `ID` | *(positional)* | no | The ID of the service instance to share. |
+| `id` | `--id` | no | The ID of the service instance to share. |
+| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
+| `name` | `--name` | no | The name of the service instance to share. |
+
+## btp-unshare-services-instance
+Unshares a previously shared service instance.
+```bash
+btp unshare services/instance [ID] [--id ID] --subaccount [ID] [--name NAME]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `ID` | *(positional)* | no | The ID of the service instance to unshare. |
+| `id` | `--id` | no | The ID of the service instance to unshare. |
+| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
+| `name` | `--name` | no | The name of the service instance to unshare. |
+
+## btp-list-services-platform
+Lists all registered platforms in the current subaccount.
+```bash
+btp list services/platform [--fields <csv>]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `fields` | `--fields` | no | Comma-separated list of fields to display. |
+
+## btp-get-services-platform
+Gets details about a specific registered platform.
+```bash
+btp get services/platform [ID] [--id ID] [--name NAME] --subaccount [ID]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `ID` | *(positional)* | no | The ID of the platform. |
+| `name` | `--name` | no | The name of the platform. |
+| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
+
+## btp-register-services-platform
+Registers a new platform in the current subaccount.
+```bash
+btp register services/platform --name <name> --type <type> --subaccount [ID] [--description <text>]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `name` | `--name` | yes | The name for the new platform. |
+| `type` | `--type` | yes | The type of platform (e.g., `kubernetes`). |
+| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
+| `description` | `--description` | no | A description. |
+
+## btp-update-services-platform
+Updates a registered platform.
+```bash
+btp update services/platform [ID] [--id ID] [--name NAME] --subaccount [ID] [--new-name <name>] [--description <text>]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `ID` | *(positional)* | no | The ID of the platform. |
+| `name` | `--name` | no | The name of the platform. |
+| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
+
+## btp-unregister-services-platform
+Unregisters a platform from the current subaccount.
+```bash
+btp unregister services/platform [ID] [--id ID] [--name NAME] --subaccount [ID] [--confirm]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `ID` | *(positional)* | no | The ID of the platform. |
+| `name` | `--name` | no | The name of the platform. |
+| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
+| `confirm` | `--confirm` | no | Confirms without prompt. |
+
+## btp-list-services-broker
+Lists all registered service brokers in the current subaccount.
+```bash
+btp list services/broker [--fields <csv>]
+```
+
+## btp-get-services-broker
+Gets details about a specific service broker.
+```bash
+btp get services/broker [ID] [--id ID] [--name NAME] --subaccount [ID]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `ID` | *(positional)* | no | The ID of the service broker. |
+| `name` | `--name` | no | The name of the broker. |
+| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
+
+## btp-register-services-broker
+Registers a new service broker in the current subaccount.
+```bash
+btp register services/broker --name <name> --url <brokerUrl> --user <user> --password <password> --subaccount [ID]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `name` | `--name` | yes | The name for the broker. |
+| `url` | `--url` | yes | The URL of the service broker. |
+| `user` | `--user` | yes | The username for the broker. |
+| `password` | `--password` | yes | The password for the broker. |
+| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
+
+## btp-update-services-broker
+Updates a registered service broker.
+```bash
+btp update services/broker [ID] [--id ID] [--name NAME] --subaccount [ID] [--new-name <name>] [--url <url>] [--user <user>] [--password <password>]
+```
+
+## btp-unregister-services-broker
+Unregisters a service broker from the current subaccount.
+```bash
+btp unregister services/broker [ID] [--id ID] [--name NAME] --subaccount [ID] [--confirm]
+```
+| Param | Flag | Required | Description |
+|---|---|---|---|
+| `ID` | *(positional)* | no | The ID of the broker. |
+| `name` | `--name` | no | The name of the broker. |
+| `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
+| `confirm` | `--confirm` | no | Confirms without prompt. |

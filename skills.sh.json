@@ -1,0 +1,65 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "BTP CLI",
+      "description": "Operate SAP BTP global accounts, directories, subaccounts, entitlements, environments, security, and services via the btp CLI.",
+      "skills": [
+        "btp-cli-foundation",
+        "btp-global-account",
+        "btp-directories",
+        "btp-subaccounts",
+        "btp-entitlements",
+        "btp-environments",
+        "btp-security",
+        "btp-services"
+      ]
+    },
+    {
+      "title": "Cloud Foundry CLI",
+      "description": "Manage Cloud Foundry orgs, spaces, users, apps, deployments, services, and diagnostics via the cf CLI.",
+      "skills": [
+        "cf-cli-foundation",
+        "cf-orgs",
+        "cf-spaces",
+        "cf-users-roles",
+        "cf-applications",
+        "cf-push-deploy",
+        "cf-mta-deploy",
+        "cf-html5-repo",
+        "cf-services",
+        "cf-diagnostics"
+      ]
+    },
+    {
+      "title": "Destination service (REST)",
+      "description": "Find, consume, and configure SAP Destination service destinations, fragments, certificates, and trust via the REST API.",
+      "skills": [
+        "destination-lookup",
+        "destination-subaccount-config",
+        "destination-instance-config",
+        "destination-trust"
+      ]
+    },
+    {
+      "title": "Cloud Connector (REST)",
+      "description": "Monitor and administer the SAP Cloud Connector via its REST API.",
+      "skills": [
+        "cloud-connector-monitoring",
+        "cloud-connector-administration"
+      ]
+    },
+    {
+      "title": "Terraform (Infrastructure as Code)",
+      "description": "Provision BTP, Cloud Identity Services, Cloud Connector, Cloud Foundry, and BTP CI/CD declaratively with official Terraform providers.",
+      "skills": [
+        "btp-terraform",
+        "sci-terraform",
+        "scc-terraform",
+        "cf-terraform",
+        "btp-cicd-terraform"
+      ]
+    }
+  ]
+}

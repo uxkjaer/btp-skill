@@ -1,0 +1,16 @@
+{
+  "name": "btp-skills",
+  "description": "Skills for operating SAP Business Technology Platform (BTP): BTP CLI, Cloud Foundry CLI, Destination service, Cloud Connector, and Terraform providers — driven by running btp/cf/curl/terraform directly.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jakob Kjaer"
+  },
+  "keywords": [
+    "sap",
+    "btp",
+    "cloud-foundry",
+    "terraform",
+    "cloud-connector",
+    "destination-service"
+  ]
+}
