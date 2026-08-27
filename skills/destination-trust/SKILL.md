@@ -25,7 +25,7 @@ Base: `https://destination-configuration.cfapps.{region}/destination-configurati
 | `destination-generate-passive-trust-certificate` | `POST /saml2Metadata/certificate/passive` | Generate/renew the passive X.509 trust certificate |
 | `destination-delete-passive-trust-certificate` | `DELETE /saml2Metadata/certificate/passive` | Delete the passive X.509 trust certificate |
 | `destination-rotate-trust-certificates` | `POST /saml2Metadata/rotateCertificate` | Rotate active ↔ passive trust certificates |
-| `destination-delete-ias-cache` | `DELETE /maintenance/v1/caches/ias` | Delete IAS caches for subaccount |
+| `destination-delete-ias-cache` | `DELETE /maintenance/v1/caches/ias` | Delete IAS caches for subaccount (base: `https://destination-configuration.cfapps.{region}`) |
 
 ## Commands
 ```bash

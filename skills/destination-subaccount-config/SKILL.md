@@ -68,6 +68,7 @@ curl -X GET "$BASE/subaccountDestinations/my-api" -H "Authorization: Bearer $TOK
 - Destination `Type` is one of `HTTP`, `RFC`, `MAIL`, `LDAP`; the config object is otherwise open (passthrough) — add `URL`, `Authentication`, `ProxyType`, etc. as needed.
 - Certificates can be **uploaded** (base64 `Content`) or **generated** (`attributes` with `CN`, `Validity`, `AutomaticRenew`, `Password`).
 - Bulk deletes require a `$filter` (in-list condition); single deletes use `/{name}` in the path.
+- **Labels format:** `PUT /labels` body is a JSON array of `{"key","values"}` objects: `[{"key":"env","values":["prod"]}]`. `PATCH /labels` body is `{"action":"ADD"|"DELETE","labels":[{"key":"...","values":[...]}]}`.
 - **Destructive:** all `delete-*` operations remove config — confirm before running. Run every call via the Bash tool.
 
 See `references/REFERENCE.md` for complete parameters, schemas, and payload examples.

@@ -84,11 +84,14 @@ No request body or parameters. Response reflects the new active certificate.
 
 ## destination-delete-ias-cache (IAS cache invalidation)
 Delete the cached IAS (Identity Authentication Service) token/metadata held by the Destination service for the subaccount. Use this when IAS configuration has changed and you need the Destination service to re-fetch the metadata immediately rather than waiting for the cache TTL.
+
+> **Note:** This endpoint uses a different base path — `https://destination-configuration.cfapps.{region}` — **not** the `/destination-configuration/v1/` prefix used by other operations.
+
 ```bash
-curl -X DELETE "$BASE/iasApplicationsCache" \
+curl -X DELETE "https://destination-configuration.cfapps.{region}/maintenance/v1/caches/ias" \
   -H "Authorization: Bearer $TOKEN"
 ```
-No parameters. Returns HTTP 200 or 204 on success.
+No parameters. Returns HTTP 200 on success.
 
 ---
 

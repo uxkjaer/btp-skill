@@ -257,29 +257,35 @@ curl -X GET "$BASE/subaccountDestinations/my-api/labels" \
 | `name` | path | yes | Destination name. |
 
 ## destination-put-subaccount-destination-labels
-Replace all labels on a destination.
+Replace all labels on a destination. Body is a JSON **array** of `{"key","values"}` objects.
 ```bash
 curl -X PUT "$BASE/subaccountDestinations/my-api/labels" \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"env":["prod"],"team":["api"]}'
+  -d '[{"key":"env","values":["prod"]},{"key":"team","values":["api"]}]'
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
 | `name` | path | yes | Destination name. |
-| body | request body | yes | JSON object mapping label keys to arrays of string values. Replaces all existing labels. |
+| body | request body | yes | JSON array of `{"key": "<labelKey>", "values": ["<v1>", ...]}` objects. Replaces all existing labels. |
 
 ## destination-patch-subaccount-destination-labels
-Add or remove individual labels on a destination.
+Add or remove individual labels on a destination. Body is `{"action": "ADD"|"DELETE", "labels": [...]}`.
 ```bash
+# Add a label
 curl -X PATCH "$BASE/subaccountDestinations/my-api/labels" \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"add":{"env":["staging"]},"remove":{"team":["api"]}}'
+  -d '{"action":"ADD","labels":[{"key":"env","values":["staging"]}]}'
+
+# Remove a label
+curl -X PATCH "$BASE/subaccountDestinations/my-api/labels" \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"action":"DELETE","labels":[{"key":"team","values":["api"]}]}'
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
 | `name` | path | yes | Destination name. |
-| `add` | body | no | Object mapping label keys to arrays of values to add. |
-| `remove` | body | no | Object mapping label keys to arrays of values to remove. |
+| `action` | body | yes | `ADD` or `DELETE`. |
+| `labels` | body | yes | Array of `{"key": "<labelKey>", "values": [...]}` objects to add or remove. |
 
 ## destination-get-subaccount-fragment-labels
 Get labels for a destination fragment.
@@ -292,29 +298,35 @@ curl -X GET "$BASE/subaccountDestinationFragments/my-fragment/labels" \
 | `name` | path | yes | Fragment name. |
 
 ## destination-put-subaccount-fragment-labels
-Replace all labels on a destination fragment.
+Replace all labels on a destination fragment. Body is a JSON **array** of `{"key","values"}` objects.
 ```bash
 curl -X PUT "$BASE/subaccountDestinationFragments/my-fragment/labels" \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"env":["prod"],"team":["api"]}'
+  -d '[{"key":"env","values":["prod"]},{"key":"team","values":["api"]}]'
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
 | `name` | path | yes | Fragment name. |
-| body | request body | yes | JSON object mapping label keys to arrays of string values. Replaces all existing labels. |
+| body | request body | yes | JSON array of `{"key": "<labelKey>", "values": ["<v1>", ...]}` objects. Replaces all existing labels. |
 
 ## destination-patch-subaccount-fragment-labels
-Add or remove individual labels on a destination fragment.
+Add or remove individual labels on a destination fragment. Body is `{"action": "ADD"|"DELETE", "labels": [...]}`.
 ```bash
+# Add a label
 curl -X PATCH "$BASE/subaccountDestinationFragments/my-fragment/labels" \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"add":{"env":["staging"]},"remove":{"team":["api"]}}'
+  -d '{"action":"ADD","labels":[{"key":"env","values":["staging"]}]}'
+
+# Remove a label
+curl -X PATCH "$BASE/subaccountDestinationFragments/my-fragment/labels" \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"action":"DELETE","labels":[{"key":"team","values":["api"]}]}'
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
 | `name` | path | yes | Fragment name. |
-| `add` | body | no | Object mapping label keys to arrays of values to add. |
-| `remove` | body | no | Object mapping label keys to arrays of values to remove. |
+| `action` | body | yes | `ADD` or `DELETE`. |
+| `labels` | body | yes | Array of `{"key": "<labelKey>", "values": [...]}` objects to add or remove. |
 
 ## destination-get-subaccount-certificate-labels
 Get labels for a certificate.
@@ -327,26 +339,32 @@ curl -X GET "$BASE/subaccountCertificates/my-cert/labels" \
 | `name` | path | yes | Certificate name. |
 
 ## destination-put-subaccount-certificate-labels
-Replace all labels on a certificate.
+Replace all labels on a certificate. Body is a JSON **array** of `{"key","values"}` objects.
 ```bash
 curl -X PUT "$BASE/subaccountCertificates/my-cert/labels" \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"env":["prod"],"team":["api"]}'
+  -d '[{"key":"env","values":["prod"]},{"key":"team","values":["api"]}]'
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
 | `name` | path | yes | Certificate name. |
-| body | request body | yes | JSON object mapping label keys to arrays of string values. Replaces all existing labels. |
+| body | request body | yes | JSON array of `{"key": "<labelKey>", "values": ["<v1>", ...]}` objects. Replaces all existing labels. |
 
 ## destination-patch-subaccount-certificate-labels
-Add or remove individual labels on a certificate.
+Add or remove individual labels on a certificate. Body is `{"action": "ADD"|"DELETE", "labels": [...]}`.
 ```bash
+# Add a label
 curl -X PATCH "$BASE/subaccountCertificates/my-cert/labels" \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"add":{"env":["staging"]},"remove":{"team":["api"]}}'
+  -d '{"action":"ADD","labels":[{"key":"env","values":["staging"]}]}'
+
+# Remove a label
+curl -X PATCH "$BASE/subaccountCertificates/my-cert/labels" \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"action":"DELETE","labels":[{"key":"team","values":["api"]}]}'
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
 | `name` | path | yes | Certificate name. |
-| `add` | body | no | Object mapping label keys to arrays of values to add. |
-| `remove` | body | no | Object mapping label keys to arrays of values to remove. |
+| `action` | body | yes | `ADD` or `DELETE`. |
+| `labels` | body | yes | Array of `{"key": "<labelKey>", "values": [...]}` objects to add or remove. |
