@@ -36,5 +36,6 @@ Then work with apps ([[cf-applications]]), services ([[cf-services]]), or diagno
 - Prefer `--sso` (get the one-time passcode from the URL shown, pass via `--sso-passcode`). Avoid `-p <password>` where possible.
 - `cf login` can set org/space in one shot with `-o`/`-s`; otherwise use `cf target` afterwards.
 - Almost every other `cf` command depends on the current target — always set org + space first.
+- **`cf api <new-url>` clears your authentication** when the URL changes — you must log in again after pointing to a different API endpoint. Use `cf api` (no args) to display the current endpoint without touching your session.
 
 See `references/REFERENCE.md` for complete parameters and examples.
