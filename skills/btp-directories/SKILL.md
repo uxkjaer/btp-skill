@@ -31,11 +31,11 @@ See [[btp-subaccounts]] to add subaccounts and [[btp-entitlements]] to assign en
 
 ## Notes & gotchas
 - The ID of a directory is a positional argument, not a `--directory` flag: `btp get accounts/directory <id>`.
-- `--parent` lets you nest a directory under another directory.
+- `--parent-directory` lets you nest a directory under another directory.
 - Deletion prompts for confirmation unless `--confirm` is passed — **confirm with the user first**.
 - `--features` on create enables directory-level entitlement management (`DEFAULT` = no features, `ENTITLEMENTS` = manage entitlements, `AUTHORIZATIONS` = manage authorizations).
 - `--directory-admins` takes a JSON array of email addresses: `'["admin@example.com"]'`.
-- `--labels` takes a JSON array: `'[{"key":["value1","value2"]}]'`.
+- `--labels` takes a JSON object: `'{"key":["value1","value2"]}'`.
 - There are no `btp assign/unassign accounts/directory` commands. Directory admin assignments are done via `btp assign security/role-collection`.
 
 See `references/REFERENCE.md` for complete parameters and examples.

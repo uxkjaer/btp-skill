@@ -4,7 +4,7 @@
 Creates a new directory.
 
 ```bash
-btp create accounts/directory --display-name <name> [--description <text>] [--subdomain <sub>] [--parent <dir-id>] \
+btp create accounts/directory --display-name <name> [--description <text>] [--subdomain <sub>] [--parent-directory <dir-id>] \
   [--features <list>] [--global-account <subdomain>] [--directory-admins <json>] [--custom-properties <json>] [--labels <json>]
 ```
 | Param | Flag | Required | Description |
@@ -12,19 +12,19 @@ btp create accounts/directory --display-name <name> [--description <text>] [--su
 | `displayName` | `--display-name` | yes | The display name of the directory. |
 | `description` | `--description` | no | A description for the directory. |
 | `subdomain` | `--subdomain` | no | The subdomain for the directory. |
-| `parent` | `--parent` | no | The ID of the parent directory (for nesting). |
+| `parent` | `--parent-directory` | no | The ID of the parent directory (for nesting). |
 | `features` | `--features` | no | Comma-separated list of features: `DEFAULT` (none), `ENTITLEMENTS`, `AUTHORIZATIONS`. |
 | `globalAccount` | `--global-account` | no | The subdomain of the global account (overrides targeted account). |
 | `directoryAdmins` | `--directory-admins` | no | JSON array of admin email addresses, e.g. `'["admin@example.com"]'`. |
 | `customProperties` | `--custom-properties` | no | JSON array of custom key-value properties. |
-| `labels` | `--labels` | no | JSON array of labels, e.g. `'[{"key":["value1","value2"]}]'`. |
+| `labels` | `--labels` | no | JSON object of labels, e.g. `'{"key":["value1","value2"]}'`. |
 
 Example:
 ```bash
 btp create accounts/directory --display-name "Finance" --description "Finance business unit" --subdomain sd-finance \
   --features ENTITLEMENTS,AUTHORIZATIONS \
   --directory-admins '["admin@example.com"]' \
-  --labels '[{"env":["prod"]}]'
+  --labels '{"env":["prod"]}'
 ```
 
 ## btp-list-accounts-directory

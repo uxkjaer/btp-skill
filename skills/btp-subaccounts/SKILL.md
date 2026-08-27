@@ -36,7 +36,7 @@ btp create accounts/subaccount --display-name "sa-shop-dev" --region eu10 --subd
 - `--region` is required at creation and immutable (e.g. `eu10`, `us10`, `eu11`).
 - `--subdomain` must be unique within the global account and immutable.
 - `--used-for-production true` flags mission-critical accounts (helps the cloud operator during incidents). `--beta-enabled true` cannot be reverted — never use in production.
-- `subaccountAdmins` and `labels` are passed as inline **JSON arrays**.
+- `--subaccount-admins` takes a JSON array of emails: `'["jane@example.com"]'`. `--labels` takes a JSON object: `'{"costcenter":["1234"]}'`.
 - Roles: `subaccount-admin` or `subaccount-member` (assigned via `btp assign security/role-collection`).
 - Deletion prompts unless `--confirm` — **confirm with the user first**.
 

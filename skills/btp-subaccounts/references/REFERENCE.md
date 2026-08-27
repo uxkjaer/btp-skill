@@ -7,7 +7,7 @@ Creates a new subaccount.
 btp create accounts/subaccount --display-name <name> --region <region> --subdomain <subdomain> \
   [--description <text>] [--directory <dir-id>] \
   [--used-for-production <true|false>] [--beta-enabled <true|false>] \
-  [--subaccount-admins '<json-array>'] [--labels '<json-array>']
+  [--subaccount-admins '<json-array>'] [--labels '<json-object>']
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
@@ -19,24 +19,25 @@ btp create accounts/subaccount --display-name <name> --region <region> --subdoma
 | `usedForProduction` | `--used-for-production` | no | Specifies if your subaccount is used for production purposes. This can help your cloud operator to take appropriate action when handling incidents related to mission-critical accounts in production systems. Do not apply for subaccounts that are used for non-production purposes, such as development, testing, and demos. Enter either true or false. |
 | `betaEnabled` | `--beta-enabled` | no | Enables the subaccount to use beta versions of services and applications. Not to be used in a production environment. Cannot be reverted once set. |
 | `subaccountAdmins` | `--subaccount-admins` | no | List of additional admins of the subaccount. You can add users only from the same user base as you (example: sap.default or custom identity provider). Do not add yourself as you are assigned by default. Enter inline as a valid JSON array. Specify the admins by user IDs for Neo subaccounts and e-mails for multi-environment subaccounts. |
-| `labels` | `--labels` | no | User-defined labels to assign to a subaccount. Enter as a valid JSON array of up to 10 user-defined key-value labels for the subaccount. Each label consists of a name (key) and an array of up to 10 values, which may be left empty. Keys and values are each limited to 63 characters. |
+| `labels` | `--labels` | no | User-defined labels to assign to a subaccount. Enter as a valid JSON object of up to 10 user-defined key-value labels for the subaccount. Each label consists of a name (key) and an array of up to 10 values, which may be left empty. Keys and values are each limited to 63 characters. Example: `'{"costcenter":["1234"]}'`. |
 
 Example:
 ```bash
 btp create accounts/subaccount --display-name "sa-shop-dev" --region eu10 --subdomain sd-shop-dev \
   --used-for-production false \
   --subaccount-admins '["jane@example.com","john@example.com"]' \
-  --labels '[{"costcenter":["1234"]}]'
+  --labels '{"costcenter":["1234"]}'
 ```
 
 ## btp-list-accounts-subaccount
 Lists all subaccounts in the current global account.
 ```bash
-btp list accounts/subaccount [--show-hierarchy]
+btp list accounts/subaccount [--labels-filter QUERY] [--authorized [BOOL]]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `showHierarchy` | `--show-hierarchy` | no | Shows the subaccounts in a hierarchical view of directories. |
+| `labelsFilter` | `--labels-filter` | no | Filters subaccounts by matching user-defined labels, e.g. `"Department=Sales"`. |
+| `authorized` | `--authorized` | no | Shows only the subaccounts you have access to. |
 
 ## btp-get-accounts-subaccount
 Gets the details of a specific subaccount.
