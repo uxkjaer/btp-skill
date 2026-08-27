@@ -23,7 +23,7 @@ Covers global-account-level commands that are not in the subaccount, directory, 
 | `btp-unsubscribe` | `btp unsubscribe accounts/subaccount --from-app <appName>` | Unsubscribe from an application |
 | `btp-list-resource-provider` | `btp list accounts/resource-provider` | List resource providers |
 | `btp-register-resource-provider` | `btp register accounts/resource-provider` | Register a resource provider |
-| `btp-get-resource-provider` | `btp get accounts/resource-provider` | Get resource provider details |
+| `btp-get-resource-provider` | `btp get accounts/resource-provider --provider <type> --technical-name <name>` | Get resource provider details |
 | `btp-update-resource-provider` | `btp update accounts/resource-provider` | Update a resource provider |
 | `btp-unregister-resource-provider` | `btp unregister accounts/resource-provider` | Unregister a resource provider |
 
