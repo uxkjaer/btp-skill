@@ -114,7 +114,7 @@ cf tasks my-app
 ```
 
 ## Notes & gotchas
-- `cf push --strategy rolling` performs zero-downtime deployment by keeping old instances until new ones are healthy.
+- `cf push --strategy rolling` performs zero-downtime deployment by keeping old instances until new ones are healthy. Use `--strategy canary` to route a small fraction of traffic to the new version first.
 - `--no-route` is essential for worker processes and task-only apps.
 - Docker push requires `CF_DOCKER_PASSWORD` env var.
 - For MTA deployments (`cf deploy`, `cf bg-deploy`, `cf undeploy`), see [[cf-mta-deploy]].

@@ -3,17 +3,17 @@
 ## cf-push
 Deploys an application to Cloud Foundry. Reads `manifest.yml` from the current directory by default.
 ```bash
-cf push <appName> [-b <buildpack>] [-c <command>] [-d <domain>] [-f <manifest>] [-i <instances>] [-k <disk>] [-m <memory>] [-p <path>] [-s <stack>] [-t <timeout>] [-u <health-check-type>] [--docker-image <image>] [--docker-username <user>] [--droplet <path>] [--endpoint <endpoint>] [--no-manifest] [--no-route] [--no-start] [--no-wait] [--random-route] [--strategy <rolling|null>] [--task] [--var KEY=VALUE]... [--vars-file PATH]...
+cf push <appName> [-b <buildpack>] [-c <command>] [-f <manifest>] [-i <instances>] [-k <disk>] [-l <logRateLimit>] [-m <memory>] [-p <path>] [-s <stack>] [-t <timeout>] [-u <health-check-type>] [--docker-image <image>] [--docker-username <user>] [--droplet <path>] [--endpoint <endpoint>] [--max-in-flight <num>] [--no-manifest] [--no-route] [--no-start] [--no-wait] [--random-route] [--strategy <canary|rolling|null>] [--task] [--var KEY=VALUE]... [--vars-file PATH]...
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `appName` | *(positional)* | no | Name of the application. Overrides `name` in manifest. |
 | `buildpack` | `-b` | no | Custom buildpack URL or name. Use `default` to reset. |
 | `command` | `-c` | no | Startup command. Use `null` to reset to buildpack default. |
-| `domain` | `-d` | no | Domain for the default route (deprecated in favour of `--route`). |
 | `manifest` | `-f` | no | Path to manifest file (default: `manifest.yml`). |
 | `instances` | `-i` | no | Number of instances to run. |
 | `disk` | `-k` | no | Disk limit (e.g. `512M`, `1G`). |
+| `logRateLimit` | `-l` | no | Log rate limit per second in bytes (e.g. `128B`, `4K`, `1M`). Use `-1` for unlimited. |
 | `memory` | `-m` | no | Memory limit (e.g. `256M`, `1G`). |
 | `path` | `-p` | no | Path to app directory or archive to upload. |
 | `stack` | `-s` | no | Stack (OS image) to use for the app (e.g. `cflinuxfs4`). |
@@ -28,7 +28,8 @@ cf push <appName> [-b <buildpack>] [-c <command>] [-d <domain>] [-f <manifest>] 
 | `noStart` | `--no-start` | no | Stage the app but do not start it. |
 | `noWait` | `--no-wait` | no | Do not wait for the push to complete; exit immediately. |
 | `randomRoute` | `--random-route` | no | Generate a random route for the app. |
-| `strategy` | `--strategy` | no | Deployment strategy: `rolling` for zero-downtime, `null` to reset. |
+| `strategy` | `--strategy` | no | Deployment strategy: `canary`, `rolling`, or `null` to reset. |
+| `maxInFlight` | `--max-in-flight` | no | Maximum number of instances actively starting at once (only with `--strategy`). |
 | `task` | `--task` | no | Push the app as a task app (no web process started). |
 | `var` | `--var` | no | Variable substitution (`KEY=VALUE`). Repeatable. |
 | `varsFile` | `--vars-file` | no | Path to a YAML file of variable substitutions. Repeatable. |
@@ -55,7 +56,7 @@ cf create-app-manifest <appName> [-p <filePath>]
 ## cf-ssh
 Opens an interactive SSH session to an application container, or runs a command inside it.
 ```bash
-cf ssh <appName> [-i <instance>] [-c <command>] [-L <localPort:remoteHost:remotePort>] [--disable-pseudo-tty] [--force-pseudo-tty] [--request-pseudo-tty]
+cf ssh <appName> [-i <instance>] [-c <command>] [-L [BIND_ADDRESS:]<localPort:remoteHost:remotePort>] [--disable-pseudo-tty | --force-pseudo-tty | --request-pseudo-tty] [-N] [--skip-host-validation]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
@@ -63,9 +64,11 @@ cf ssh <appName> [-i <instance>] [-c <command>] [-L <localPort:remoteHost:remote
 | `instance` | `-i` | no | Instance index to connect to (default: `0`). |
 | `command` | `-c` | no | Command to run inside the container instead of an interactive shell. |
 | `localForward` | `-L` | no | Local port forwarding spec: `localPort:remoteHost:remotePort`. |
-| `disablePseudoTty` | `--disable-pseudo-tty` | no | Disable pseudo-TTY allocation. |
+| `disablePseudoTty` | `--disable-pseudo-tty`, `-T` | no | Disable pseudo-TTY allocation. |
 | `forcePseudoTty` | `--force-pseudo-tty` | no | Force pseudo-TTY allocation even if stdin is not a TTY. |
-| `requestPseudoTty` | `--request-pseudo-tty` | no | Request a pseudo-TTY (default when stdin is a TTY). |
+| `requestPseudoTty` | `--request-pseudo-tty`, `-t` | no | Request a pseudo-TTY (default when stdin is a TTY). |
+| `skipRemoteExecution` | `--skip-remote-execution`, `-N` | no | Do not execute a remote command (open tunnel only). |
+| `skipHostValidation` | `--skip-host-validation`, `-k` | no | Skip host key validation. Not recommended. |
 
 ## cf-enable-ssh
 Enables SSH access for an application.
@@ -88,16 +91,17 @@ cf disable-ssh <appName>
 ## cf-run-task
 Runs a one-off task in the context of an application.
 ```bash
-cf run-task <appName> --command <command> [-m <memory>] [-k <disk>] [--name <taskName>] [--process <processType>]
+cf run-task <appName> [--command <command>] [-m <memory>] [-k <disk>] [--name <taskName>] [--process <processType>] [-w]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `appName` | *(positional)* | yes | Name of the application. |
-| `command` | `--command` | yes | Shell command to execute as the task. |
+| `command` | `--command`, `-c` | no | Shell command to execute as the task. Omit to use the `--process` template. |
 | `memory` | `-m` | no | Memory limit for the task (e.g. `256M`, `1G`). |
 | `disk` | `-k` | no | Disk limit for the task (e.g. `512M`, `1G`). |
 | `taskName` | `--name` | no | Name to assign to the task. |
-| `processType` | `--process` | no | Process type whose resource limits the task inherits. |
+| `processType` | `--process` | no | Process type whose resource limits and command the task inherits. |
+| `wait` | `--wait`, `-w` | no | Wait for the task to complete before exiting. |
 
 ## cf-tasks
 Lists all tasks for an application.
