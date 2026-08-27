@@ -43,20 +43,20 @@ Parameters identical to `cf-set-org-role` (role = the role to remove).
 ## cf-set-space-role
 Assigns a space role to a user.
 ```bash
-cf set-space-role <username> <org> <space> <SpaceManager|SpaceDeveloper|SpaceAuditor> [--client] [--origin <idp>]
+cf set-space-role <username> <org> <space> <SpaceManager|SpaceDeveloper|SpaceAuditor|SpaceSupporter> [--client] [--origin <idp>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `username` | *(positional)* | yes | The username of the user. |
 | `org` | *(positional)* | yes | The name of the organization. |
 | `space` | *(positional)* | yes | The name of the space. |
-| `role` | *(positional)* | yes | `SpaceManager`, `SpaceDeveloper`, or `SpaceAuditor`. |
+| `role` | *(positional)* | yes | `SpaceManager`, `SpaceDeveloper`, `SpaceAuditor`, or `SpaceSupporter` (beta). |
 | `client` | `--client` | no | Assign role to a client instead of a user. |
 | `origin` | `--origin` | no | The identity provider origin (e.g. `sap.ids`, `sap.default`). Must match the IdP the user actually exists under. A wrong origin (e.g. `sap.default` when CF users live under `sap.ids`) prints success but adds **no** member — always confirm with `cf space-users`. |
 
 ## cf-unset-space-role
 Removes a space role from a user.
 ```bash
-cf unset-space-role <username> <org> <space> <SpaceManager|SpaceDeveloper|SpaceAuditor> [--client] [--origin <idp>]
+cf unset-space-role <username> <org> <space> <SpaceManager|SpaceDeveloper|SpaceAuditor|SpaceSupporter> [--client] [--origin <idp>]
 ```
 Parameters identical to `cf-set-space-role` (role = the role to remove).

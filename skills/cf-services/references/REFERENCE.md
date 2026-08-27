@@ -3,22 +3,23 @@
 ## cf-marketplace
 Lists available services in the marketplace.
 ```bash
-cf marketplace [-e] [-s <service>]
+cf marketplace [-e <service>] [-b <broker>] [--no-plans]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `showDetails` | `-e` | no | Show plan details for all services. |
-| `service` | `-s` | no | Show plan details for a specific service. |
+| `service` | `-e` | no | Show plan details for a particular service offering. |
+| `broker` | `-b` | no | Only show details for a particular service broker. |
+| `noPlans` | `--no-plans` | no | Hide plan information for service offerings. |
 
 ## cf-service-access
 Shows service access settings.
 ```bash
-cf service-access [-b <broker>] [-e] [-o <org>]
+cf service-access [-b <broker>] [-e <service>] [-o <org>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `broker` | `-b` | no | Access for plans of a particular broker. |
-| `showDetails` | `-e` | no | Show plan details. |
+| `service` | `-e` | no | Access for plans of a particular service offering. |
 | `org` | `-o` | no | Plans accessible by a particular organization. |
 
 ## cf-services
@@ -33,12 +34,13 @@ cf services [--no-apps]
 ## cf-service
 Shows detailed information about a service instance.
 ```bash
-cf service <serviceInstance> [--guid]
+cf service <serviceInstance> [--guid] [--params]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `serviceInstance` | *(positional)* | yes | The name of the service instance. |
 | `guid` | `--guid` | no | Display the service instance GUID. |
+| `params` | `--params` | no | Retrieve and display the service instance's parameters. |
 
 ## cf-create-service
 Creates a service instance.
@@ -58,7 +60,7 @@ cf create-service <service> <plan> <serviceInstance> [-b <broker>] [-c <json>] [
 ## cf-update-service
 Updates a service instance.
 ```bash
-cf update-service <serviceInstance> [-c <json>] [-p <plan>] [-t <tags>] [--upgrade] [--wait]
+cf update-service <serviceInstance> [-c <json>] [-p <plan>] [-t <tags>] [--wait]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
@@ -66,7 +68,6 @@ cf update-service <serviceInstance> [-c <json>] [-p <plan>] [-t <tags>] [--upgra
 | `parameters` | `-c` | no | Valid JSON object containing service-specific configuration parameters. |
 | `plan` | `-p` | no | The new service plan. |
 | `tags` | `-t` | no | User provided tags. |
-| `upgrade` | `--upgrade` | no | Upgrade the service instance to the latest version of its current plan. |
 | `wait` | `--wait` | no | Wait for the operation to complete. |
 
 ## cf-delete-service
@@ -195,13 +196,13 @@ cf unshare-service <serviceInstance> -s <space> [-o <org>] [-f]
 ## cf-bind-route-service
 Binds a route service to a route.
 ```bash
-cf bind-route-service <domain> <serviceInstance> [--hostname <host>] [-c <json>] [--path <path>] [--wait]
+cf bind-route-service <domain> [--hostname <host>] [--path <path>] <serviceInstance> [-c <json>] [--wait]
 ```
 
 ## cf-unbind-route-service
 Unbinds a route service from a route.
 ```bash
-cf unbind-route-service <domain> <serviceInstance> [--hostname <host>] [--path <path>] [-f] [--wait]
+cf unbind-route-service <domain> [--hostname <host>] [--path <path>] <serviceInstance> [-f] [--wait]
 ```
 
 ## cf-enable-service-access

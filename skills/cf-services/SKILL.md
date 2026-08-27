@@ -49,7 +49,6 @@ cf service-key my-xsuaa my-key      # read credentials
 ## Notes & gotchas
 - `-c <parameters>` takes a **valid JSON object string** (not a file path) for create/update/bind/create-key.
 - `--wait` blocks until the async operation finishes — useful before binding a freshly created instance.
-- `cf update-service --upgrade` moves the instance to the latest version of its current plan.
 - Deletes/unbinds use `-f` to skip confirmation — **confirm with the user first**. Service keys expose credentials; handle output carefully.
 
 See `references/REFERENCE.md` for complete parameters and examples.
