@@ -50,23 +50,29 @@ cf html5-info -n my-app-host                       # specific app-host by name
 ## html5-get
 Downloads content of HTML5 applications — a single file by path, or an entire application.
 ```bash
-cf html5-get <APP_NAME>[/<FILE_PATH>] [APP_VERSION] [-a APP_HOST_ID|-n APP_HOST_NAME] [-d OUTPUT_DIR]
+cf html5-get <APP_NAME>[/<FILE_PATH>] [APP_VERSION] [APP_HOST_ID|-n APP_HOST_NAME] [--out OUTPUT]
+cf html5-get --all [APP_HOST_ID|-n APP_HOST_NAME] [--out OUTPUT_DIR]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `APP_NAME` | *(positional)* | yes | Name of the HTML5 application. Append `/<filePath>` to download a single file. |
+| `APP_NAME` | *(positional)* | yes¹ | Name of the HTML5 application. Append `/<filePath>` to download a single file. |
 | `APP_VERSION` | *(positional)* | no | Version of the application (default: latest). |
-| `appHostId` | `-a` | no | GUID of the app-host service instance. |
+| `APP_HOST_ID` | *(positional)* | no | GUID of the app-host service instance. |
 | `appHostName` | `-n` | no | Name of the app-host service instance (alternative to GUID). |
-| `outputDir` | `-d` | no | Directory to download files into (default: current directory). |
+| `out` | `--out`, `-o` | no | Output file (for single file) or output directory (for application). Default: stdout / cwd. |
+| `all` | `--all` | no | Fetch all applications from the specified app-host. |
+
+¹ `APP_NAME` or `--all` is required.
 
 **Examples:**
 ```bash
 cf html5-get myapp/index.html                      # single file
 cf html5-get myapp                                 # all files of myapp (latest version)
 cf html5-get myapp 2.0.0                           # all files of version 2.0.0
-cf html5-get myapp -a 1234abcd                     # from specific app-host
-cf html5-get myapp -d ./downloads                  # download to directory
+cf html5-get myapp <appHostGuid>                   # from specific app-host (positional GUID)
+cf html5-get myapp -n my-app-host                  # from specific app-host by name
+cf html5-get myapp -o ./downloads                  # download to directory
+cf html5-get --all <appHostGuid>                   # all apps from a specific app-host
 ```
 
 ## html5-push

@@ -29,8 +29,8 @@ cf install-plugin -f https://github.com/SAP/cf-html5-apps-repo-cli-plugin/releas
 | `html5-list-dest-inst` | `cf html5-list -di <destSvcInst> -u` | List HTML5 apps exposed via instance-level destinations (with URLs) |
 | `html5-list-app` | `cf html5-list -a <cfAppName> -u` | List HTML5 apps bound to a CF app (with URLs) |
 | `html5-info` | `cf html5-info` | Show size limit and status of app-host service instances |
-| `html5-get` | `cf html5-get <appName>/<filePath>` | Download a single file from an HTML5 application |
-| `html5-get-app` | `cf html5-get <appName> [-a <appHostGuid>]` | Download all files of an HTML5 application |
+| `html5-get` | `cf html5-get <appName>[/<filePath>]` | Download a single file from an HTML5 application |
+| `html5-get-app` | `cf html5-get <appName> [<APP_HOST_ID>|-n <appHostName>]` | Download all files of an HTML5 application |
 | `html5-push` | `cf html5-push [<path>...]` | Push HTML5 application(s) to the repository |
 | `html5-delete` | `cf html5-delete <appHostGuid>` | Delete an app-host service instance and its content |
 
@@ -64,8 +64,9 @@ cf html5-info <appHostGuid>         # specific app-host
 ```bash
 cf html5-get myapp/index.html                # single file
 cf html5-get myapp                           # whole application
-cf html5-get myapp -a <appHostGuid>          # specific app-host
-cf html5-get myapp -d ./output               # download to directory
+cf html5-get myapp <appHostGuid>             # specific app-host (positional GUID)
+cf html5-get myapp -n my-app-host            # specific app-host by name
+cf html5-get myapp -o ./output               # download to directory
 ```
 
 **Push HTML5 applications:**
