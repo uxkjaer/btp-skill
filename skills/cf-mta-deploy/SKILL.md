@@ -97,7 +97,7 @@ cf undeploy my-mta-id -f --delete-services --delete-service-keys
 
 **Purge stale config:**
 ```bash
-cf purge-mta-config <mtaId>
+cf purge-mta-config
 ```
 
 ## Notes & gotchas

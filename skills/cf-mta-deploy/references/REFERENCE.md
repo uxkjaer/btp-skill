@@ -179,35 +179,42 @@ cf mta-ops --all                    # all operations including finished
 ## cf-dmol (download-mta-op-logs)
 Downloads the logs of an MTA operation.
 ```bash
-cf download-mta-op-logs [-i OPERATION_ID] [-d DIRECTORY] [-u URL]
+cf download-mta-op-logs -i OPERATION_ID [-d DIRECTORY] [-u URL]
+cf download-mta-op-logs --mta MTA_ID [--last NUM] [-d DIRECTORY] [-u URL]
 ```
 Alias: `cf dmol`
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `operationId` | `-i` | yes | ID of the MTA operation (from `cf mta-ops`). |
+| `operationId` | `-i` | yes¹ | ID of the MTA operation (from `cf mta-ops`). |
+| `mta` | `--mta` | yes¹ | MTA ID; downloads logs for all operations of that MTA. |
+| `last` | `--last` | no | When using `--mta`, limit to the last N operations. |
 | `directory` | `-d` | no | Directory to save logs to (default: current directory). |
 | `url` | `-u` | no | Deployment service endpoint URL. |
 
+¹ Either `-i OPERATION_ID` or `--mta MTA_ID` is required.
+
 **Examples:**
 ```bash
-cf dmol -i abc123-def456                # download logs to cwd
+cf dmol -i abc123-def456                # download logs for a specific operation
 cf dmol -i abc123-def456 -d ./logs      # download to specific directory
+cf dmol --mta my-mta-id                 # download logs for all operations of an MTA
+cf dmol --mta my-mta-id --last 3        # last 3 operations for an MTA
 ```
 
 ## cf-purge-mta-config
-Purges no longer valid configuration entries and subscriptions of an MTA.
+Purges no longer valid configuration entries and subscriptions.
 ```bash
-cf purge-mta-config <MTA_ID> [-u URL] [-f]
+cf purge-mta-config [-u URL]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `MTA_ID` | *(positional)* | yes | ID of the MTA whose stale config entries to purge. |
 | `url` | `-u` | no | Deployment service endpoint URL. |
 | `force` | `-f` | no | Force purge without confirmation. |
 
 **Example:**
 ```bash
-cf purge-mta-config my-mta-id -f
+cf purge-mta-config
+cf purge-mta-config -f
 ```
 
 > **Caution:** Use `purge-mta-config` only when configuration entries are orphaned/stale. This cannot be undone.
