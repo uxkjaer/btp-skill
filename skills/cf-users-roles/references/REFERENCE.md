@@ -11,7 +11,7 @@ cf org-users <org> [-a]
 | `all` | `-a` | no | List all users with any role. |
 
 ## cf-space-users
-Lists all users in a space and their roles.
+Lists all users in a space and their roles. Use this to **verify** after any `set-*-role`/`unset-*-role` — the command prints an origin in parentheses per user (e.g. `jane@example.com (sap.ids)`), and bare GUIDs tagged `(client)` are bound service instances, not user accounts.
 ```bash
 cf space-users <org> <space>
 ```
@@ -31,7 +31,7 @@ cf set-org-role <username> <org> <OrgManager|BillingManager|OrgAuditor> [--clien
 | `org` | *(positional)* | yes | The name of the organization. |
 | `role` | *(positional)* | yes | `OrgManager`, `BillingManager`, or `OrgAuditor`. |
 | `client` | `--client` | no | Assign role to a client instead of a user. |
-| `origin` | `--origin` | no | The identity provider origin (e.g. `sap.ids`, `sap.default`). |
+| `origin` | `--origin` | no | The identity provider origin (e.g. `sap.ids`, `sap.default`). Must match the IdP the user actually exists under. A wrong origin (e.g. `sap.default` when CF users live under `sap.ids`) prints success but adds **no** member — always confirm with `cf space-users`. |
 
 ## cf-unset-org-role
 Removes an organization role from a user.
@@ -52,7 +52,7 @@ cf set-space-role <username> <org> <space> <SpaceManager|SpaceDeveloper|SpaceAud
 | `space` | *(positional)* | yes | The name of the space. |
 | `role` | *(positional)* | yes | `SpaceManager`, `SpaceDeveloper`, or `SpaceAuditor`. |
 | `client` | `--client` | no | Assign role to a client instead of a user. |
-| `origin` | `--origin` | no | The identity provider origin (e.g. `sap.ids`, `sap.default`). |
+| `origin` | `--origin` | no | The identity provider origin (e.g. `sap.ids`, `sap.default`). Must match the IdP the user actually exists under. A wrong origin (e.g. `sap.default` when CF users live under `sap.ids`) prints success but adds **no** member — always confirm with `cf space-users`. |
 
 ## cf-unset-space-role
 Removes a space role from a user.
