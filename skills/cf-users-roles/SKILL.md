@@ -30,7 +30,7 @@ cf space-users my-org dev
 ```
 
 ## Notes & gotchas
-- Org roles: `OrgManager`, `BillingManager`, `OrgAuditor`. Space roles: `SpaceManager`, `SpaceDeveloper`, `SpaceAuditor`.
+- Org roles: `OrgManager`, `BillingManager`, `OrgAuditor`. Space roles: `SpaceManager`, `SpaceDeveloper`, `SpaceAuditor`, `SpaceSupporter` (beta — manage app lifecycle and bindings).
 - `--origin <idp>` selects the identity provider (e.g. `sap.ids`, `sap.default`) — important when the same email exists across multiple IdPs.
 - **Origin must match the IdP the user actually exists under, or the assignment silently no-ops.** `cf set-space-role`/`set-org-role` with a wrong `--origin` (e.g. `sap.default` when CF users live under `sap.ids`) prints success but adds **no** member. CF users on SAP BTP are typically under `sap.ids`, even when the subaccount's own trust config only lists `sap.default` — the two namespaces differ. When unsure, check an existing member's origin with `cf space-users`/`cf org-users` (shown in parentheses, e.g. `jane@example.com (sap.ids)`) and reuse that origin.
 - **Always verify after a set/unset** with `cf space-users <org> <space>` or `cf org-users <org>` — a reported "OK" is not proof the member was added; only the listing is.
