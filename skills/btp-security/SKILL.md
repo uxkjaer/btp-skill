@@ -19,11 +19,11 @@ Covers subaccount-level authorization management: **role collections** (bundles 
 | `btp-get-security-role-collection` | `btp get security/role-collection <name>` | Get a role collection |
 | `btp-update-security-role-collection` | `btp update security/role-collection <name> --description <d>` | Update a collection's description |
 | `btp-delete-security-role-collection` | `btp delete security/role-collection <name>` | Delete a role collection |
-| `btp-assign-security-role-collection` | `btp assign security/role-collection --role-collection-name <n> --user <email>` | Assign collection to user/group |
-| `btp-unassign-security-role-collection` | `btp unassign security/role-collection --role-collection-name <n> --user <email>` | Unassign collection |
-| `btp-assign-security-role` | `btp assign security/role --role-collection-name <n> --role-name <r> --role-template-name <t> --app-name <a>` | Add a role to a collection |
+| `btp-assign-security-role-collection` | `btp assign security/role-collection <name> --to-user <email>` | Assign collection to user/group |
+| `btp-unassign-security-role-collection` | `btp unassign security/role-collection <name> --from-user <email>` | Unassign collection |
+| `btp-add-security-role` | `btp add security/role <name> --to-role-collection <n> --of-app <id> --of-role-template <t>` | Add a role to a collection |
 | `btp-list-security-role` | `btp list security/role` | List roles |
-| `btp-unassign-security-role` | `btp unassign security/role --role-collection-name <n> --role-name <r> --role-template-name <t> --app-name <a>` | Remove a role from a collection |
+| `btp-remove-security-role` | `btp remove security/role <name> --from-role-collection <n> --of-app <id> --of-role-template <t>` | Remove a role from a collection |
 | `btp-create-security-trust` | `btp create security/trust --idp <tenant>` | Create IdP trust (IAS tenant subdomain) |
 | `btp-list-security-trust` | `btp list security/trust` | List trust configurations |
 | `btp-get-security-trust` | `btp get security/trust <origin>` | Get a trust configuration |
@@ -38,16 +38,16 @@ Covers subaccount-level authorization management: **role collections** (bundles 
 ## Common workflows
 **Build a role collection and assign it:**
 ```bash
-btp create security/role-collection --name "ShopAdmin" --description "Shop admins"
-btp assign security/role --role-collection-name "ShopAdmin" \
-  --role-name "Admin" --role-template-name "Admin" --app-name "shop!t123"
-btp assign security/role-collection --role-collection-name "ShopAdmin" --user jane@example.com
+btp create security/role-collection "ShopAdmin" --description "Shop admins"
+btp add security/role "Admin" --to-role-collection "ShopAdmin" \
+  --of-app "shop!t123" --of-role-template "Admin"
+btp assign security/role-collection "ShopAdmin" --to-user jane@example.com
 ```
 
 ## Notes & gotchas
-- Role-collection assignment requires **either** `--user` **or** `--user-group` (not necessarily both); add `--origin` to specify the identity provider.
-- Adding a role needs all four coordinates: role name, role template name, and the providing app name.
-- Trust creation reads a SAML metadata XML file from `--metadata-file`.
-- Deletes (`role-collection`, `trust`) prompt unless `--confirm` — **confirm with the user first**.
+- Role-collection assignment requires **either** `--to-user` **or** `--to-group` (not necessarily both); add `--of-idp` to specify the identity provider.
+- Adding a role uses `btp add security/role`; removing uses `btp remove security/role`. Both need the role name (positional), `--to-role-collection`/`--from-role-collection`, `--of-app`, and `--of-role-template`.
+- Trust creation (`btp create security/trust`) takes `--idp <tenant-subdomain>` — the SAP Cloud Identity Services tenant name.
+- Deletes (`role-collection`, `trust`) confirm with a prompt; `trust` supports `--confirm` to skip it. **Confirm with the user before deleting.**
 
 See `references/REFERENCE.md` for complete parameters and examples.
