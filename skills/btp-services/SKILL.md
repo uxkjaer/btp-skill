@@ -26,13 +26,13 @@ Manages the BTP service catalog and provisioned services at subaccount level: **
 | `btp-delete-services-binding` | `btp delete services/binding --name <b>` | Delete a binding |
 | `btp-list-services-offering` | `btp list services/offering` | List available offerings |
 | `btp-get-services-offering` | `btp get services/offering --name <o>` | Get an offering |
-| `btp-list-services-plan` | `btp list services/plan` | List available plans |
+| `btp-list-services-plan` | `btp list services/plan [--fields-filter "service_offering_name eq '<o>'"]` | List available plans |
 | `btp-get-services-plan` | `btp get services/plan --name <p> [--offering-name <o>]` | Get a plan |
-| `btp-share-services-instance` | `btp share services/instance --instance-name <n>` | Share a service instance |
-| `btp-unshare-services-instance` | `btp unshare services/instance --instance-name <n>` | Unshare a service instance |
+| `btp-share-services-instance` | `btp share services/instance --name <n>` | Share a service instance |
+| `btp-unshare-services-instance` | `btp unshare services/instance --name <n>` | Unshare a service instance |
 | `btp-list-services-platform` | `btp list services/platform` | List registered platforms |
 | `btp-get-services-platform` | `btp get services/platform --name <n>` | Get a platform |
-| `btp-register-services-platform` | `btp register services/platform --name <n> --type <t>` | Register a platform |
+| `btp-register-services-platform` | `btp register services/platform --name <n> [--type <t>]` | Register a platform |
 | `btp-update-services-platform` | `btp update services/platform --name <n>` | Update a platform |
 | `btp-unregister-services-platform` | `btp unregister services/platform --name <n>` | Unregister a platform |
 | `btp-list-services-broker` | `btp list services/broker` | List service brokers |
@@ -45,14 +45,14 @@ Manages the BTP service catalog and provisioned services at subaccount level: **
 **Discover a service, create an instance, and bind it:**
 ```bash
 btp list services/offering
-btp list services/plan --offering-name <offering>
+btp list services/plan --fields-filter "service_offering_name eq '<offering>'"
 btp create services/instance --name my-inst --offering-name <offering> --plan-name <plan>
 btp create services/binding --binding my-key --instance-name my-inst
 btp get services/binding --name my-key   # read credentials
 ```
 
 ## Notes & gotchas
-- `--parameters` for create/update takes a **path to a JSON file** of configuration parameters.
+- `--parameters` for create/update takes a **JSON object** (inline or path to a JSON file) of configuration parameters.
 - Create-instance may also accept `--subaccount` and `--data-center` in the MCP wrapper; in most targeted sessions the offering, plan, and name are what you need.
 - Update-instance can change the plan (`--plan-name`) or parameters.
 - Offerings and plans are **read-only** catalog lookups — safe to run freely.

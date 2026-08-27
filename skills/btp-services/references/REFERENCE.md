@@ -122,11 +122,12 @@ btp get services/offering --name <name>
 ## btp-list-services-plan
 Lists all service plans available to a subaccount.
 ```bash
-btp list services/plan [--offering-name <offering>]
+btp list services/plan [--fields-filter "service_offering_name eq '<offering>'"] [--environment <env>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `offeringName` | `--offering-name` | no | Filter plans by a specific service offering name. |
+| `fieldsFilter` | `--fields-filter` | no | Filter by field query, e.g. `"service_offering_name eq 'destination'"`. |
+| `environment` | `--environment` | no | Filter plans by environment type (`cloudfoundry`, `kubernetes`). |
 
 ## btp-get-services-plan
 Gets the details of a specific service plan.
@@ -142,7 +143,7 @@ btp get services/plan --name <plan> [--offering-name <offering>]
 ## btp-share-services-instance
 Shares a service instance across subaccounts.
 ```bash
-btp share services/instance [ID] [--id ID] --subaccount [ID] [--name NAME]
+btp share services/instance [ID] [--id ID] [--name NAME] --subaccount [ID]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
@@ -154,7 +155,7 @@ btp share services/instance [ID] [--id ID] --subaccount [ID] [--name NAME]
 ## btp-unshare-services-instance
 Unshares a previously shared service instance.
 ```bash
-btp unshare services/instance [ID] [--id ID] --subaccount [ID] [--name NAME]
+btp unshare services/instance [ID] [--id ID] [--name NAME] --subaccount [ID]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
@@ -186,12 +187,12 @@ btp get services/platform [ID] [--id ID] [--name NAME] --subaccount [ID]
 ## btp-register-services-platform
 Registers a new platform in the current subaccount.
 ```bash
-btp register services/platform --name <name> --type <type> --subaccount [ID] [--description <text>]
+btp register services/platform --name <name> [--type <type>] --subaccount [ID] [--description <text>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `name` | `--name` | yes | The name for the new platform. |
-| `type` | `--type` | yes | The type of platform (e.g., `kubernetes`). |
+| `type` | `--type` | no | The type of platform (default and only supported value: `kubernetes`). |
 | `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
 | `description` | `--description` | no | A description. |
 
