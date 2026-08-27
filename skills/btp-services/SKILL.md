@@ -17,17 +17,17 @@ Manages the BTP service catalog and provisioned services at subaccount level: **
 |---|---|---|
 | `btp-create-services-instance` | `btp create services/instance --name <n> --offering-name <o> --plan-name <p>` | Create a service instance |
 | `btp-list-services-instance` | `btp list services/instance` | List service instances |
-| `btp-get-services-instance` | `btp get services/instance --instance-name <n>` | Get a service instance |
-| `btp-update-services-instance` | `btp update services/instance --instance-name <n>` | Update a service instance |
-| `btp-delete-services-instance` | `btp delete services/instance --instance-name <n>` | Delete a service instance |
-| `btp-create-services-binding` | `btp create services/binding --instance-name <i> --binding-name <b>` | Create a binding |
+| `btp-get-services-instance` | `btp get services/instance --name <n>` | Get a service instance |
+| `btp-update-services-instance` | `btp update services/instance --name <n>` | Update a service instance |
+| `btp-delete-services-instance` | `btp delete services/instance --name <n>` | Delete a service instance |
+| `btp-create-services-binding` | `btp create services/binding --binding <b> --instance-name <i>` | Create a binding |
 | `btp-list-services-binding` | `btp list services/binding` | List service bindings |
-| `btp-get-services-binding` | `btp get services/binding --binding-name <b>` | Get a binding |
-| `btp-delete-services-binding` | `btp delete services/binding --binding-name <b>` | Delete a binding |
+| `btp-get-services-binding` | `btp get services/binding --name <b>` | Get a binding |
+| `btp-delete-services-binding` | `btp delete services/binding --name <b>` | Delete a binding |
 | `btp-list-services-offering` | `btp list services/offering` | List available offerings |
-| `btp-get-services-offering` | `btp get services/offering --offering-name <o>` | Get an offering |
+| `btp-get-services-offering` | `btp get services/offering --name <o>` | Get an offering |
 | `btp-list-services-plan` | `btp list services/plan` | List available plans |
-| `btp-get-services-plan` | `btp get services/plan --plan-name <p> --offering-name <o>` | Get a plan |
+| `btp-get-services-plan` | `btp get services/plan --name <p> [--offering-name <o>]` | Get a plan |
 | `btp-share-services-instance` | `btp share services/instance --instance-name <n>` | Share a service instance |
 | `btp-unshare-services-instance` | `btp unshare services/instance --instance-name <n>` | Unshare a service instance |
 | `btp-list-services-platform` | `btp list services/platform` | List registered platforms |
@@ -47,8 +47,8 @@ Manages the BTP service catalog and provisioned services at subaccount level: **
 btp list services/offering
 btp list services/plan --offering-name <offering>
 btp create services/instance --name my-inst --offering-name <offering> --plan-name <plan>
-btp create services/binding --instance-name my-inst --binding-name my-key
-btp get services/binding --binding-name my-key   # read credentials
+btp create services/binding --binding my-key --instance-name my-inst
+btp get services/binding --name my-key   # read credentials
 ```
 
 ## Notes & gotchas

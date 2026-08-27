@@ -24,53 +24,55 @@ btp create services/instance --name xsuaa-inst --offering-name xsuaa --plan-name
 ## btp-list-services-instance
 Lists all service instances in a subaccount.
 ```bash
-btp list services/instance [--fields <csv>] [--show-shared]
+btp list services/instance [--labels-filter <query>] [--fields-filter <query>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `fields` | `--fields` | no | Comma-separated list of fields to display. |
-| `showShared` | `--show-shared` | no | Shows instances that are shared from other subaccounts. |
+| `labelsFilter` | `--labels-filter` | no | Filter by label query, e.g. `"landscape eq 'production'"`. |
+| `fieldsFilter` | `--fields-filter` | no | Filter by field query, e.g. `"usable eq 'true'"`. |
 
 ## btp-get-services-instance
 Gets the details of a specific service instance.
 ```bash
-btp get services/instance --instance-name <name>
+btp get services/instance --name <name>
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `instanceName` | `--instance-name` | yes | The name of the service instance. |
+| `name` | `--name,-n` | one of | The name of the service instance. |
+| `id` | `--id` | one of | The ID of the service instance. |
 
 ## btp-update-services-instance
 Updates a service instance.
 ```bash
-btp update services/instance --instance-name <name> [--plan-name <plan>] [--parameters <path.json>]
+btp update services/instance --name <name> [--plan-name <plan>] [--parameters <json-or-path>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `instanceName` | `--instance-name` | yes | The name of the service instance to update. |
-| `planName` | `--plan-name` | no | The name of the new service plan to update to. |
-| `parameters` | `--parameters` | no | A path to a JSON file with updated configuration parameters. |
+| `name` | `--name,-n` | one of | The name of the service instance to update. |
+| `planName` | `--plan-name` | no | The name of the new service plan. |
+| `parameters` | `--parameters` | no | JSON object (inline or file path) with updated configuration. |
 
 ## btp-delete-services-instance
 Deletes a service instance.
 ```bash
-btp delete services/instance --instance-name <name> [--confirm]
+btp delete services/instance --name <name> [--confirm]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `instanceName` | `--instance-name` | yes | The name of the service instance to delete. |
+| `name` | `--name,-n` | one of | The name of the service instance to delete. |
 | `confirm` | `--confirm` | no | Confirms the deletion without a prompt. |
 
 ## btp-create-services-binding
 Creates a service binding for a service instance.
 ```bash
-btp create services/binding --instance-name <instance> --binding-name <binding> [--parameters <path.json>]
+btp create services/binding --binding <binding> --instance-name <instance> [--parameters <json-or-path>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `instanceName` | `--instance-name` | yes | The name of the service instance to bind. |
-| `bindingName` | `--binding-name` | yes | The name for the new service binding. |
-| `parameters` | `--parameters` | no | A path to a JSON file containing configuration parameters for the binding. |
+| `binding` | `--binding,-b,--name,-n` | yes | The name for the new service binding. |
+| `instanceName` | `--instance-name,-in` | one of | The name of the service instance to bind to. |
+| `serviceInstance` | `--service-instance,-si` | one of | The ID of the service instance to bind to. |
+| `parameters` | `--parameters` | no | JSON object (inline or file path) with binding configuration. |
 
 ## btp-list-services-binding
 Lists all service bindings in a subaccount.
@@ -81,20 +83,21 @@ btp list services/binding
 ## btp-get-services-binding
 Gets the details of a specific service binding (includes credentials).
 ```bash
-btp get services/binding --binding-name <name>
+btp get services/binding --name <name>
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `bindingName` | `--binding-name` | yes | The name of the service binding. |
+| `name` | `--name,-n` | one of | The name of the service binding. |
+| `id` | `--id` | one of | The ID of the service binding. |
 
 ## btp-delete-services-binding
 Deletes a service binding.
 ```bash
-btp delete services/binding --binding-name <name> [--confirm]
+btp delete services/binding --name <name> [--confirm]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `bindingName` | `--binding-name` | yes | The name of the service binding to delete. |
+| `name` | `--name,-n` | one of | The name of the service binding to delete. |
 | `confirm` | `--confirm` | no | Confirms the deletion without a prompt. |
 
 ## btp-list-services-offering
@@ -104,16 +107,17 @@ btp list services/offering [--environment <env>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `environment` | `--environment` | no | Filter offerings by environment. |
+| `environment` | `--environment` | no | Filter offerings by environment type. |
 
 ## btp-get-services-offering
 Gets the details of a specific service offering.
 ```bash
-btp get services/offering --offering-name <name>
+btp get services/offering --name <name>
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `offeringName` | `--offering-name` | yes | The name of the service offering. |
+| `name` | `--name,-n` | one of | The name of the service offering. |
+| `id` | `--id` | one of | The ID of the service offering. |
 
 ## btp-list-services-plan
 Lists all service plans available to a subaccount.
@@ -127,12 +131,13 @@ btp list services/plan [--offering-name <offering>]
 ## btp-get-services-plan
 Gets the details of a specific service plan.
 ```bash
-btp get services/plan --plan-name <plan> --offering-name <offering>
+btp get services/plan --name <plan> [--offering-name <offering>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `planName` | `--plan-name` | yes | The name of the service plan. |
-| `offeringName` | `--offering-name` | yes | The name of the service offering the plan belongs to. |
+| `name` | `--name,-n` | one of | The name of the service plan. |
+| `id` | `--id` | one of | The ID of the service plan. |
+| `offeringName` | `--offering-name` | no | Filter by offering name (narrows results when plan name is not unique). |
 
 ## btp-share-services-instance
 Shares a service instance across subaccounts.
