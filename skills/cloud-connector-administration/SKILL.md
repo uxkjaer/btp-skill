@@ -92,16 +92,16 @@ All paths hang off a system mapping: `.../systemMappings/{vhost}:{vport}/`.
 |---|---|---|---|
 | `cc-list-domain-mappings` | `GET` | `/subaccounts/{rh}/{sa}/domainMappings` | List domain mappings |
 | `cc-create-domain-mapping` | `POST` | `/subaccounts/{rh}/{sa}/domainMappings` | Create a domain mapping |
-| `cc-delete-domain-mapping` | `DELETE` | `/subaccounts/{rh}/{sa}/domainMappings/{virtualDomain}` | Delete a domain mapping |
+| `cc-delete-domain-mapping` | `DELETE` | `/subaccounts/{rh}/{sa}/domainMappings/{internalDomain}` | Delete a domain mapping |
 
 ### Service channels
 | Operation | Method | Endpoint | Purpose |
 |---|---|---|---|
-| `cc-list-service-channels` | `GET` | `/subaccounts/{rh}/{sa}/serviceChannels` | List service channels |
-| `cc-create-service-channel` | `POST` | `/subaccounts/{rh}/{sa}/serviceChannels` | Create a service channel |
-| `cc-get-service-channel` | `GET` | `/subaccounts/{rh}/{sa}/serviceChannels/{id}` | Get a service channel |
-| `cc-update-service-channel` | `PUT` | `/subaccounts/{rh}/{sa}/serviceChannels/{id}` | Update a service channel |
-| `cc-delete-service-channel` | `DELETE` | `/subaccounts/{rh}/{sa}/serviceChannels/{id}` | Delete a service channel |
+| `cc-list-service-channels` | `GET` | `/subaccounts/{rh}/{sa}/channels/{type}` | List service channels of a given type |
+| `cc-create-service-channel` | `POST` | `/subaccounts/{rh}/{sa}/channels/{type}` | Create a service channel |
+| `cc-get-service-channel` | `GET` | `/subaccounts/{rh}/{sa}/channels/{type}/{id}` | Get a service channel |
+| `cc-update-service-channel` | `PUT` | `/subaccounts/{rh}/{sa}/channels/{type}/{id}` | Update a service channel |
+| `cc-delete-service-channel` | `DELETE` | `/subaccounts/{rh}/{sa}/channels/{type}/{id}` | Delete a service channel |
 
 All endpoints are relative to the base `https://{host}:{port}/api/v1/configuration`.
 

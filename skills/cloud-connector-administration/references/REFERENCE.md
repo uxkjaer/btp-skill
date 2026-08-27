@@ -464,82 +464,92 @@ curl -k -X POST -H "Content-Type: application/json" -u admin:secret \
 | `internalDomain` | body | yes | Internal (on-premises) domain name. |
 
 ### cc-delete-domain-mapping
-**Destructive.** Deletes a specific domain mapping identified by its virtual domain.
+**Destructive.** Deletes a specific domain mapping identified by its internal (on-premises) domain.
 ```bash
 curl -k -X DELETE -u admin:secret \
-  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/domainMappings/virtual.corp.com"
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/domainMappings/internal.corp.com"
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
 | `regionHost` | path | yes | Region host name. |
 | `subaccount` | path | yes | Subaccount technical name. |
-| `virtualDomain` | path | yes | Virtual domain name to delete. |
+| `internalDomain` | path | yes | Internal (on-premises) domain name to delete. |
 
 ---
 
 ## Service channels
 
+Service channels allow on-premises systems to connect back to the cloud side. The path segment uses the channel **type** (`ABAPCloud`, `ABAPCloudSNC`, or `K8S`), not a generic `serviceChannels` collection.
+
 ### cc-list-service-channels
-Lists all service channels configured for a subaccount.
+Lists all service channels of a given type configured for a subaccount.
 ```bash
 curl -k -X GET -H "Accept: application/json" -u admin:secret \
-  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/serviceChannels"
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/channels/ABAPCloud"
 ```
-Path params: `regionHost`, `subaccount` (both required).
+Path params: `regionHost`, `subaccount` (both required), `type` (`ABAPCloud`, `ABAPCloudSNC`, or `K8S`).
 
 ### cc-create-service-channel
-Creates a new service channel for a subaccount.
+Creates a new service channel for a subaccount. The channel type is a **path segment** (`ABAPCloud`, `ABAPCloudSNC`, or `K8S`), not a body field.
+
+**ABAP Cloud service channel (`ABAPCloud` or `ABAPCloudSNC`):**
 ```bash
 curl -k -X POST -H "Content-Type: application/json" -u admin:secret \
-  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/serviceChannels" \
-  -d '{"type":"ABAP_CLOUD_CONNECTOR","localPort":3300,"enabled":true,"connections":1}'
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/channels/ABAPCloud" \
+  -d '{"abapCloudTenantHost":"<guid>.abap.eu10.hana.ondemand.com","instanceNumber":20,"connections":1,"enabled":true}'
+```
+
+**Kubernetes service channel (`K8S`):**
+```bash
+curl -k -X POST -H "Content-Type: application/json" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/channels/K8S" \
+  -d '{"k8sCluster":"my-cluster.example.com","k8sService":"my-k8s-svc","port":3300,"connections":1,"enabled":true}'
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
 | `regionHost` | path | yes | Region host name. |
 | `subaccount` | path | yes | Subaccount technical name. |
-| `type` | body | yes | Service channel type (e.g. `ABAP_CLOUD_CONNECTOR`, `K8S_CLUSTER`). |
-| `localPort` | body | yes | Local port for the service channel. |
-| `enabled` | body | no | Whether the channel is enabled (`true`/`false`, default `true`). |
+| `type` | path | yes | Channel type: `ABAPCloud`, `ABAPCloudSNC`, or `K8S`. |
+| `abapCloudTenantHost` | body | yes (ABAP) | Host name of the ABAP Cloud tenant. |
+| `instanceNumber` | body | yes (ABAP) | Instance number (port = `33<instanceNumber>`). |
+| `k8sCluster` | body | yes (K8S) | Kubernetes cluster host. |
+| `k8sService` | body | yes (K8S) | Kubernetes service ID. |
+| `port` | body | yes (K8S) | Local port for the K8S service channel. |
+| `enabled` | body | no | Whether the channel is enabled (default `false`). |
 | `connections` | body | no | Number of connections to open. |
+| `comment` | body | no | Comment or description. |
 
 ### cc-get-service-channel
-Retrieves a specific service channel by its ID.
+Retrieves a specific service channel by its type and numeric ID.
 ```bash
 curl -k -X GET -H "Accept: application/json" -u admin:secret \
-  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/serviceChannels/1"
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/channels/ABAPCloud/1"
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
 | `regionHost` | path | yes | Region host name. |
 | `subaccount` | path | yes | Subaccount technical name. |
-| `id` | path | yes | Service channel ID. |
+| `type` | path | yes | Channel type: `ABAPCloud`, `ABAPCloudSNC`, or `K8S`. |
+| `id` | path | yes | Numeric service channel ID. |
 
 ### cc-update-service-channel
-Updates an existing service channel.
+Updates an existing service channel. The channel state (enabled/disabled) is set via a separate `/state` sub-resource (PUT with `{"connected":true/false}`).
 ```bash
 curl -k -X PUT -H "Content-Type: application/json" -u admin:secret \
-  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/serviceChannels/1" \
-  -d '{"type":"ABAP_CLOUD_CONNECTOR","localPort":3300,"enabled":false,"connections":1}'
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/channels/ABAPCloud/1" \
+  -d '{"abapCloudTenantHost":"<guid>.abap.eu10.hana.ondemand.com","instanceNumber":20,"connections":2}'
 ```
-| Param | Where | Required | Description |
-|---|---|---|---|
-| `regionHost` | path | yes | Region host name. |
-| `subaccount` | path | yes | Subaccount technical name. |
-| `id` | path | yes | Service channel ID. |
-| `type` | body | yes | Service channel type. |
-| `localPort` | body | yes | Local port for the service channel. |
-| `enabled` | body | no | Whether the channel is enabled. |
-| `connections` | body | no | Number of connections to open. |
+Params: same as `cc-create-service-channel` plus `id` in the path.
 
 ### cc-delete-service-channel
-**Destructive.** Deletes a specific service channel by its ID.
+**Destructive.** Deletes a specific service channel by its type and ID.
 ```bash
 curl -k -X DELETE -u admin:secret \
-  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/serviceChannels/1"
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/channels/ABAPCloud/1"
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
 | `regionHost` | path | yes | Region host name. |
 | `subaccount` | path | yes | Subaccount technical name. |
-| `id` | path | yes | Service channel ID to delete. |
+| `type` | path | yes | Channel type: `ABAPCloud`, `ABAPCloudSNC`, or `K8S`. |
+| `id` | path | yes | Numeric service channel ID to delete. |
