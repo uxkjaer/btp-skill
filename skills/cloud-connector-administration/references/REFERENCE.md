@@ -2,11 +2,54 @@
 
 Base URL: `https://{host}:{port}/api/v1/configuration`. Default `port` is `8443`. Every call uses basic auth and (for the default self-signed cert) `-k`:
 - GET: `curl -k -X GET -H "Accept: application/json" -u '<user>:<pass>' "<base><endpoint>"`
-- POST/PUT/PATCH: add `-H "Content-Type: application/json" -d '<json>'`
+- POST/PUT/PATCH: add `-H "Content-Type: application/json" -H "x-csrf-token: <token>" -d '<json>'`
 - DELETE: like GET but `-X DELETE`.
+
+**CSRF tokens:** All write operations (POST/PUT/PATCH) require a CSRF token. Fetch one by issuing a **HEAD** request to `/api/v1/connector/version` (not to the target endpoint) with `-H "x-csrf-token: Fetch"`:
+```bash
+TOKEN=$(curl -sk -u 'user:pass' -X HEAD -H "x-csrf-token: Fetch" \
+  "https://{host}:8443/api/v1/connector/version" \
+  -D - | grep -i x-csrf-token | awk '{print $2}' | tr -d '\r')
+```
+One token is valid for the session. Re-fetch after a 403 on a write.
 
 **Connection params (every operation):** `host` (req), `port` (opt, default 8443), `username` (req), `password` (req).
 **Common path params:** `regionHost` (e.g. `eu10.hana.ondemand.com`), `subaccount` (technical name), `virtualHost`/`virtualPort` (mapping identity).
+
+---
+
+## Initial setup
+
+### cc-change-password
+Changes the administrator password. **Must be the first call on a fresh install** — all other endpoints return `FORBIDDEN_REQUEST` until this is done. Body fields are `oldPassword` and `newPassword`.
+```bash
+TOKEN=$(curl -sk -u 'Administrator:manage' -X HEAD -H "x-csrf-token: Fetch" \
+  "https://{host}:8443/api/v1/connector/version" \
+  -D - | grep -i x-csrf-token | awk '{print $2}' | tr -d '\r')
+curl -sk -u 'Administrator:manage' -X PUT \
+  -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" \
+  "https://{host}:8443/api/v1/configuration/connector/authentication/basic" \
+  -d '{"oldPassword":"manage","newPassword":"YourNewPass"}'
+```
+| Param | Where | Required | Description |
+|---|---|---|---|
+| `oldPassword` | body | yes | Current password. |
+| `newPassword` | body | yes | New password to set. |
+
+### cc-set-ha-role
+Sets the HA role. **Required immediately after `cc-change-password` on a fresh install.** Body is a JSON string literal `"master"` or `"shadow"` (quoted).
+```bash
+TOKEN=$(curl -sk -u 'Administrator:YourPass' -X HEAD -H "x-csrf-token: Fetch" \
+  "https://{host}:8443/api/v1/connector/version" \
+  -D - | grep -i x-csrf-token | awk '{print $2}' | tr -d '\r')
+curl -sk -u 'Administrator:YourPass' -X POST \
+  -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" \
+  "https://{host}:8443/api/v1/configuration/connector/haRole" \
+  -d '"master"'
+```
+| Param | Where | Required | Description |
+|---|---|---|---|
+| body | body | yes | JSON string: `"master"` or `"shadow"` (with quotes). |
 
 ---
 
@@ -334,27 +377,142 @@ curl -k -X DELETE -u admin:secret \
 
 ---
 
+## Accessible resources (HTTP/HTTPS mappings)
+
+For HTTP/HTTPS system mappings, the backend is only reachable on the URL paths ("resources") you expose. All endpoints are under a specific system mapping:
+`.../subaccounts/{regionHost}/{subaccount}/systemMappings/{virtualHost}:{virtualPort}/resources`.
+Path params for every operation below: `regionHost`, `subaccount`, `virtualHost`, `virtualPort`. A single resource is addressed by its **URL-encoded path** as `{id}`.
+
+Resource object fields:
+| Field | Required | Description |
+|---|---|---|
+| `id` | yes | URL path of the resource (e.g. `/`, `/sap/opu/odata`). |
+| `enabled` | no | Whether the resource is active (default `true`). |
+| `exactMatchOnly` | no | `false` = path **and all sub-paths** accessible; `true` = exact path only. Default `false`. |
+| `description` | no | Human-readable description. |
+| `websocketUpgradeAllowed` | no | Allow WebSocket upgrade on this path (bool). |
+
+### cc-list-resources
+Lists accessible resources for an HTTP/HTTPS system mapping.
+```bash
+curl -k -X GET -H "Accept: application/json" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/systemMappings/myvhost:44300/resources"
+```
+
+### cc-create-resource
+Adds an accessible resource. To allow the whole backend, use `id` `/` with `exactMatchOnly:false`.
+```bash
+curl -k -X POST -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/systemMappings/myvhost:44300/resources" \
+  -d '{"id":"/","enabled":true,"exactMatchOnly":false,"description":"root and all sub-paths"}'
+```
+
+### cc-get-resource
+Gets one resource by its URL-encoded path.
+```bash
+curl -k -X GET -H "Accept: application/json" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/systemMappings/myvhost:44300/resources/%2F"
+```
+| Param | Where | Required | Description |
+|---|---|---|---|
+| `id` | path | yes | URL-encoded resource path (e.g. `%2F` for `/`). |
+
+### cc-update-resource
+Updates a resource (same body shape as create; identified by URL-encoded path).
+```bash
+curl -k -X PUT -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/systemMappings/myvhost:44300/resources/%2F" \
+  -d '{"id":"/","enabled":true,"exactMatchOnly":false,"description":"updated"}'
+```
+
+### cc-delete-resource
+**Destructive.** Deletes a resource by its URL-encoded path.
+```bash
+curl -k -X DELETE -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/subaccounts/eu10.hana.ondemand.com/sub-tech-id/systemMappings/myvhost:44300/resources/%2F"
+```
+| Param | Where | Required | Description |
+|---|---|---|---|
+| `id` | path | yes | URL-encoded resource path to delete. |
+
+---
+
 ## Connector properties
 
 ### cc-get-connector-properties
-Retrieves Cloud Connector common properties (description, locationID, etc.). No extra params.
+Retrieves Cloud Connector common properties. No extra params.
 ```bash
 curl -k -X GET -H "Accept: application/json" -u admin:secret \
   "https://{host}:8443/api/v1/configuration/connector"
 ```
-Response fields include `description`, `locationID`, and other connector-level metadata.
+Response: `{ha, description}` — `ha` is `"master"` or `"shadow"`.
 
 ### cc-update-connector-properties
-Updates Cloud Connector common properties. Send only the fields to change.
+Sets the Cloud Connector description. Send only `description`.
 ```bash
-curl -k -X PUT -H "Content-Type: application/json" -u admin:secret \
+curl -k -X PUT -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" -u admin:secret \
   "https://{host}:8443/api/v1/configuration/connector" \
-  -d '{"description":"Production CC","locationID":"LOC1"}'
+  -d '{"description":"Production CC"}'
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
-| `description` | body | no | Human-readable description for the connector. |
-| `locationID` | body | no | Location identifier for this Cloud Connector instance. |
+| `description` | body | yes | Human-readable description; empty string removes it. |
+
+### cc-get-version
+Returns the Cloud Connector version string. Also the endpoint used to **fetch CSRF tokens** (use HEAD with `x-csrf-token: Fetch`).
+```bash
+# Get version
+curl -k -X GET -H "Accept: application/json" -u admin:secret \
+  "https://{host}:8443/api/v1/connector/version"
+# Fetch CSRF token
+TOKEN=$(curl -sk -u admin:secret -X HEAD -H "x-csrf-token: Fetch" \
+  "https://{host}:8443/api/v1/connector/version" \
+  -D - | grep -i x-csrf-token | awk '{print $2}' | tr -d '\r')
+```
+
+### cc-get-cipher-suites
+Lists available TLS cipher suite names.
+```bash
+curl -k -X GET -H "Accept: application/json" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/availableCipherSuites"
+```
+
+---
+
+## Authentication settings
+
+### cc-get-auth-settings
+Returns current authentication type (`basic` or `ldap`) and, if LDAP, its configuration.
+```bash
+curl -k -X GET -H "Accept: application/json" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/connector/authentication"
+```
+
+### cc-change-basic-password
+Changes the administrator password. Body uses `oldPassword`/`newPassword`. On a fresh install, `oldPassword` is `manage`.
+```bash
+TOKEN=$(curl -sk -u 'Administrator:manage' -X HEAD -H "x-csrf-token: Fetch" \
+  "https://{host}:8443/api/v1/connector/version" -D - \
+  | grep -i x-csrf-token | awk '{print $2}' | tr -d '\r')
+curl -sk -u 'Administrator:manage' -X PUT \
+  -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" \
+  "https://{host}:8443/api/v1/configuration/connector/authentication/basic" \
+  -d '{"oldPassword":"manage","newPassword":"YourNewPass"}'
+```
+| Param | Where | Required | Description |
+|---|---|---|---|
+| `oldPassword` | body | yes | Current password. |
+| `newPassword` | body | yes | New password. |
+Errors: `INVALID_REQUEST` (400) — passwords are the same, or current password is wrong.
+
+### cc-change-basic-user
+Changes the administrator username. Body uses `password` (current) and `user` (new username).
+```bash
+curl -sk -u 'Administrator:pass' -X PUT \
+  -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" \
+  "https://{host}:8443/api/v1/configuration/connector/authentication/basic" \
+  -d '{"password":"pass","user":"NewAdmin"}'
+```
 
 ---
 
@@ -394,50 +552,105 @@ curl -k -X DELETE -u admin:secret \
 ## Log configuration
 
 ### cc-get-log-configuration
-Retrieves the current log and trace level settings. No extra params.
+Gets cross-account log and trace settings.
 ```bash
 curl -k -X GET -H "Accept: application/json" -u admin:secret \
-  "https://{host}:8443/api/v1/configuration/connector/logConfiguration"
+  "https://{host}:8443/api/v1/configuration/connector/logAndTrace"
 ```
-Response fields include log level and trace level for the connector components.
+Response: `{sccLogLevel, otherLogLevel, tlsTrace, isTlsTraceActive, cpicTraceLevel, cleanup, rolloverThreshold, logAndTracePath}`
 
 ### cc-set-log-configuration
-Sets the log and trace level settings.
+Changes cross-account log/trace settings via PATCH (send only the fields to change).
 ```bash
-curl -k -X PUT -H "Content-Type: application/json" -u admin:secret \
-  "https://{host}:8443/api/v1/configuration/connector/logConfiguration" \
-  -d '{"logLevel":"INFO","traceLevel":"NONE"}'
+curl -k -X PATCH -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/connector/logAndTrace" \
+  -d '{"sccLogLevel":"DEBUG"}'
 ```
-| Param | Where | Required | Description |
-|---|---|---|---|
-| `logLevel` | body | yes | Log level (e.g. `DEBUG`, `INFO`, `WARNING`, `ERROR`). |
-| `traceLevel` | body | yes | Trace level (e.g. `NONE`, `NETWORK`, `NETWORK_AND_PAYLOAD`). |
+| Param | Description |
+|---|---|
+| `sccLogLevel` | Log level for SCC loggers: OFF, ERROR, WARN, INFO, DEBUG, TRACE, ALL |
+| `otherLogLevel` | Log level for other loggers (change only if requested by SAP support) |
+| `tlsTrace` | Enable TLS trace (bool; requires restart to activate) |
+| `cpicTraceLevel` | CPIC trace level: 0=off, 1=general, 2=detailed, 3=verbose |
+| `cleanup` | Days to retain log files (0 = keep forever) |
+| `rolloverThreshold` | Max size of scc_core.trc files e.g. `"75 MB"` (20 files kept before oldest overwritten) |
+
+### cc-get-subaccount-log-config
+Gets subaccount-specific trace settings.
+```bash
+curl -k -X GET -H "Accept: application/json" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/connector/logAndTrace/subaccounts/{regionHost}/{subaccount}"
+```
+Response: `{trafficTrace, payloadSncTrace}`
+
+### cc-set-subaccount-log-config
+Changes subaccount-specific trace settings via PATCH.
+```bash
+curl -k -X PATCH -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/connector/logAndTrace/subaccounts/{regionHost}/{subaccount}" \
+  -d '{"trafficTrace":true}'
+```
+| Param | Description |
+|---|---|
+| `trafficTrace` | Enable payload trace for this subaccount (bool) |
+| `payloadSncTrace` | Enable SNC payload trace for Cloud ABAP communication (bool) |
 
 ---
 
 ## High availability settings
 
-### cc-get-ha-settings
-Retrieves high availability (HA) configuration. No extra params.
+### cc-get-ha-role
+Returns the current HA role as a plain string (`"master"` or `"shadow"`).
 ```bash
-curl -k -X GET -H "Accept: application/json" -u admin:secret \
-  "https://{host}:8443/api/v1/configuration/connector/ha"
+curl -k -X GET -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/connector/haRole"
 ```
-Response fields describe the HA role and shadow-host configuration.
 
-### cc-set-ha-settings
-Sets high availability configuration.
+### cc-set-ha-role
+Sets the HA role on a fresh install, or triggers role switchover (master → requests shadow to take over). Body is a JSON string literal `"master"` or `"shadow"`.
 ```bash
-curl -k -X PUT -H "Content-Type: application/json" -u admin:secret \
-  "https://{host}:8443/api/v1/configuration/connector/ha" \
-  -d '{"masterHost":"scc-master.corp.com","masterPort":"8443"}'
+curl -k -X POST -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/connector/haRole" \
+  -d '"master"'
 ```
 | Param | Where | Required | Description |
 |---|---|---|---|
-| `masterHost` | body | yes | Hostname of the master Cloud Connector node. |
-| `masterPort` | body | yes | Port of the master Cloud Connector node. |
+| body | body | yes | Plain JSON string: `"master"` or `"shadow"`. |
+Errors: `INVALID_REQUEST` (400) — invalid role value. `ILLEGAL_STATE` (409) — role already set and no shadow connected.
 
 ---
+
+## Backup
+
+### cc-create-backup
+Creates an encrypted configuration backup. Returns a ZIP archive (sensitive data encrypted with the supplied password).
+```bash
+curl -k -X POST -H "Content-Type: application/json" -H "x-csrf-token: $TOKEN" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/backup" \
+  -d '{"password":"backupPassword"}' -o backup.zip
+```
+| Param | Where | Required | Description |
+|---|---|---|---|
+| `password` | body | yes | Password to encrypt sensitive data in the backup. Required for restore. |
+Errors: `INVALID_REQUEST` (400) — no password. `FORBIDDEN` (403) — instance is shadow.
+
+### cc-restore-backup
+Restores from a backup file. **Triggers a Cloud Connector restart.**
+```bash
+curl -k -X PUT -H "x-csrf-token: $TOKEN" -u admin:secret \
+  "https://{host}:8443/api/v1/configuration/backup" \
+  -F 'password=backupPassword' -F backup=@backup.zip
+```
+| Param | Where | Required | Description |
+|---|---|---|---|
+| `backup` | multipart | yes | Backup ZIP file. |
+| `password` | multipart | yes | Password used when creating the backup. |
+Errors: `INVALID_REQUEST` (400), `FORBIDDEN` (403) — shadow instance, `INTERNAL_SERVER_ERROR` (500).
+
+---
+
+> Certificate management (CA cert for principal propagation, system cert, truststore, UI cert) has moved to the [[cloud-connector-certificates]] skill and its `references/REFERENCE.md`.
+
 
 ## Domain mappings
 

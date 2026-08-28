@@ -56,6 +56,7 @@ curl -X POST "$BASE/saml2Metadata/rotateCertificate" -H "Authorization: Bearer $
 
 ## Notes & gotchas
 - The **active** certificate signs SAML assertions today; the **passive** one is staged so an IdP can trust it *before* you rotate — this enables rotation without downtime.
+- On a subaccount that has never had a trust keypair, `GET /saml2Metadata/certificate` returns **404** (`Keypair for subaccount … does not exist`); the first `POST /saml2Metadata/certificate` **establishes** it (returns `201` with the PEM). This trust certificate is what the Destination service uses to sign forwarded user assertions — establishing it is a prerequisite for **on-premise principal propagation** (see [[destination-subaccount-config]] and [[cloud-connector-administration]]).
 - `rotateCertificate` swaps active and passive; make sure the IdP already trusts the passive cert first.
 - **Destructive:** `destination-delete-passive-trust-certificate` and `destination-rotate-trust-certificates` change live trust config — confirm before running. Run every call via the Bash tool.
 - All endpoints are **v1** and operate on the subaccount level; none take request parameters.

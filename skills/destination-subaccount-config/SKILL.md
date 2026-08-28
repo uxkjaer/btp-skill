@@ -66,6 +66,7 @@ curl -X GET "$BASE/subaccountDestinations/my-api" -H "Authorization: Bearer $TOK
 - All endpoints here are **v1** and operate on the **subaccount** level.
 - Create/update accept either a single object (`destination`/`certificate`) or an array (bulk `destinations`/`certificates`) — bulk is one API call for many items.
 - Destination `Type` is one of `HTTP`, `RFC`, `MAIL`, `LDAP`; the config object is otherwise open (passthrough) — add `URL`, `Authentication`, `ProxyType`, etc. as needed.
+- **On-premise + principal propagation**: set `ProxyType=OnPremise` and `Authentication=PrincipalPropagation`; `URL` is the Cloud Connector virtual host, e.g. `https://vhcals4hcs:44300`. The backend protocol is governed by the CC system mapping, so the service **normalizes the stored `URL` scheme to `http://`** for OnPremise destinations (a re-GET after create/update shows `http://` even if you sent `https://`) — this is expected. The matching CC mapping must use an X.509 auth mode and the subaccount trust certificate must exist (see [[destination-trust]] and [[cloud-connector-administration]]).
 - Certificates can be **uploaded** (base64 `Content`) or **generated** (`attributes` with `CN`, `Validity`, `AutomaticRenew`, `Password`).
 - Bulk deletes require a `$filter` (in-list condition); single deletes use `/{name}` in the path.
 - **Labels format:** `PUT /labels` body is a JSON array of `{"key","values"}` objects: `[{"key":"env","values":["prod"]}]`. `PATCH /labels` body is `{"action":"ADD"|"DELETE","labels":[{"key":"...","values":[...]}]}`.

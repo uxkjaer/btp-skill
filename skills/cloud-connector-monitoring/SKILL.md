@@ -32,6 +32,7 @@ Every call: `curl -k -X GET -H "Accept: application/json" -u '<user>:<pass>' "ht
 | `cc-certificate-status` | `/api/monitoring/certificates` | Overview of employed certificates |
 | `cc-certificate-selection` | `/api/monitoring/certificates/{selection}` | Certificates filtered by `expired`/`expiring`/`ok` |
 | `cc-usage-statistics` | `/api/monitoring/usage` | Usage statistics for systems and resources |
+| `cc-alerts` | `/api/monitoring/alerts` | Active alerts (severity, type, origin, message) — as of 2.19.0 |
 
 ## Connection parameters (all operations)
 | Param | Required | Description |

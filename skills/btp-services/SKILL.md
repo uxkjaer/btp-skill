@@ -33,11 +33,11 @@ Manages the BTP service catalog and provisioned services at subaccount level: **
 | `btp-list-services-platform` | `btp list services/platform` | List registered platforms |
 | `btp-get-services-platform` | `btp get services/platform --name <n>` | Get a platform |
 | `btp-register-services-platform` | `btp register services/platform --name <n> [--type <t>]` | Register a platform |
-| `btp-update-services-platform` | `btp update services/platform --name <n>` | Update a platform |
+| `btp-update-services-platform` | `btp update services/platform <id> [--name <new-name>]` | Update a platform |
 | `btp-unregister-services-platform` | `btp unregister services/platform --name <n>` | Unregister a platform |
 | `btp-list-services-broker` | `btp list services/broker` | List service brokers |
 | `btp-get-services-broker` | `btp get services/broker --name <n>` | Get a broker |
-| `btp-register-services-broker` | `btp register services/broker --name <n> --url <url> --user <u> --password <p>` | Register a broker |
+| `btp-register-services-broker` | `btp register services/broker --name <n> --url <url> [--user <u> --password <p>]` | Register a broker |
 | `btp-update-services-broker` | `btp update services/broker --name <n>` | Update a broker |
 | `btp-unregister-services-broker` | `btp unregister services/broker --name <n>` | Unregister a broker |
 

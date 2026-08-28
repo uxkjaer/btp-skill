@@ -67,6 +67,7 @@ curl -X GET "$BASE/instanceDestinations/my-api" -H "Authorization: Bearer $TOKEN
 - Instance-level destinations are scoped to the bound service instance; subaccount-level are shared across the subaccount. `destination-consume` resolves instance first, then subaccount.
 - Create/update accept a single object (`destination`/`certificate`) or an array (bulk `destinations`/`certificates`) — bulk is one API call for many items.
 - Destination `Type` is one of `HTTP`, `RFC`, `MAIL`, `LDAP`; the config object is otherwise open (passthrough).
+- **On-premise + principal propagation**: set `ProxyType=OnPremise` and `Authentication=PrincipalPropagation`; `URL` is the Cloud Connector virtual host, e.g. `https://vhcals4hcs:44300`. The service **normalizes the stored `URL` scheme to `http://`** for OnPremise destinations (a re-GET shows `http://` even if you sent `https://`) — this is expected; the backend protocol is set by the CC system mapping. See [[destination-trust]] and [[cloud-connector-administration]].
 - Certificates can be uploaded (base64 `Content`) or generated (`attributes` with `CN`, `Validity`, `AutomaticRenew`, `Password`).
 - Bulk deletes require a `$filter` (in-list condition); single deletes use `/{name}` in the path.
 - **Labels format:** `PUT /labels` body is a JSON array of `{"key","values"}` objects: `[{"key":"env","values":["prod"]}]`. `PATCH /labels` body is `{"action":"ADD"|"DELETE","labels":[{"key":"...","values":[...]}]}`.

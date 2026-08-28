@@ -167,11 +167,12 @@ btp unshare services/instance [ID] [--id ID] [--name NAME] --subaccount [ID]
 ## btp-list-services-platform
 Lists all registered platforms in the current subaccount.
 ```bash
-btp list services/platform [--fields <csv>]
+btp list services/platform [--labels-filter <query>] [--fields-filter <query>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `fields` | `--fields` | no | Comma-separated list of fields to display. |
+| `labelsFilter` | `--labels-filter` | no | Filter by label query. |
+| `fieldsFilter` | `--fields-filter` | no | Filter by field query. |
 
 ## btp-get-services-platform
 Gets details about a specific registered platform.
@@ -199,12 +200,12 @@ btp register services/platform --name <name> [--type <type>] --subaccount [ID] [
 ## btp-update-services-platform
 Updates a registered platform.
 ```bash
-btp update services/platform [ID] [--id ID] [--name NAME] --subaccount [ID] [--new-name <name>] [--description <text>]
+btp update services/platform <id> --subaccount [ID] [--name <new-name>] [--description <text>]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
-| `ID` | *(positional)* | no | The ID of the platform. |
-| `name` | `--name` | no | The name of the platform. |
+| `id` | *(positional)* | yes | The ID of the platform to update. |
+| `name` | `--name,-n` | no | The new name for the platform. |
 | `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
 
 ## btp-unregister-services-platform
@@ -222,7 +223,7 @@ btp unregister services/platform [ID] [--id ID] [--name NAME] --subaccount [ID] 
 ## btp-list-services-broker
 Lists all registered service brokers in the current subaccount.
 ```bash
-btp list services/broker [--fields <csv>]
+btp list services/broker [--labels-filter <query>] [--fields-filter <query>]
 ```
 
 ## btp-get-services-broker
@@ -239,14 +240,14 @@ btp get services/broker [ID] [--id ID] [--name NAME] --subaccount [ID]
 ## btp-register-services-broker
 Registers a new service broker in the current subaccount.
 ```bash
-btp register services/broker --name <name> --url <brokerUrl> --user <user> --password <password> --subaccount [ID]
+btp register services/broker --name <name> --url <brokerUrl> [--user <user> --password <password>] --subaccount [ID]
 ```
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `name` | `--name` | yes | The name for the broker. |
 | `url` | `--url` | yes | The URL of the service broker. |
-| `user` | `--user` | yes | The username for the broker. |
-| `password` | `--password` | yes | The password for the broker. |
+| `user` | `--user,-u` | no | The username for basic authentication. Must be provided together with `--password`. |
+| `password` | `--password,-p` | no | The password for basic authentication. Must be provided together with `--user`. |
 | `subaccount` | `--subaccount` | yes | The ID of the subaccount. |
 
 ## btp-update-services-broker

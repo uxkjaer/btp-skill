@@ -35,6 +35,19 @@ provider "btp" {
 | `tls_client_certificate` / `tls_client_key` / `tls_idp_url` | for X509 flow | PEM cert/key + IdP URL for certificate-based auth. |
 | `assertion` / `idtoken` | alt (custom IdP) | JWT assertion / id token instead of user+password (`BTP_ASSERTION` / `BTP_IDTOKEN`). |
 
+## Related Terraform skills
+
+BTP infrastructure often spans multiple providers. **Before writing any HCL, ask the user whether they also need any of the following skills loaded**, then invoke each confirmed skill via the Skill tool before continuing:
+
+| Skill | When to load |
+|---|---|
+| `btp-skills:cf-terraform` | Creating a CF environment instance — load to handle spaces, apps, service instances, and roles inside the org |
+| `btp-skills:sci-terraform` | Configuring SAP Cloud Identity Services (IAS) — load for applications, IdPs, users, and groups |
+| `btp-skills:scc-terraform` | Provisioning Cloud Connector subaccount mappings and system/service channels |
+| `btp-skills:btp-cicd-terraform` | Setting up the SAP BTP CI/CD service — load for repositories, jobs, and credentials |
+
+> **Tip:** If the user's request mentions CF environments, identity, Cloud Connector, or CI/CD, suggest the relevant skill proactively rather than waiting to be asked.
+
 ## Workflow
 | Command | Purpose |
 |---|---|

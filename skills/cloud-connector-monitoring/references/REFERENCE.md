@@ -155,6 +155,16 @@ No additional parameters.
 
 ---
 
+## cc-alerts
+Retrieve active alerts from the Cloud Connector instance (as of version 2.19.0).
+```bash
+curl -k -X GET -H "Accept: application/json" -u admin:secret \
+  "https://{host}:8443/api/monitoring/alerts"
+```
+Response: array of alert objects — each with `timestamp`, `status` (severity), `type` (cause), `origin` (HA role), `message`, and `entity` (unique marker for repeated same-type alerts).
+
+---
+
 ## Common workflow
 ```bash
 CC="https://scc.company.com:8443"

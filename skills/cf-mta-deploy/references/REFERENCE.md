@@ -209,12 +209,10 @@ cf purge-mta-config [-u URL]
 | Param | Flag | Required | Description |
 |---|---|---|---|
 | `url` | `-u` | no | Deployment service endpoint URL. |
-| `force` | `-f` | no | Force purge without confirmation. |
 
 **Example:**
 ```bash
 cf purge-mta-config
-cf purge-mta-config -f
 ```
 
 > **Caution:** Use `purge-mta-config` only when configuration entries are orphaned/stale. This cannot be undone.
